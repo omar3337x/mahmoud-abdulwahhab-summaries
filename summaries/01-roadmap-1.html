@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roadmap 1 · لو هبدأ IT من الصفر · شرح مصوّر</title>
+<style>
+:root{
+  --ink:#14161a; --muted:#6c7480; --line:#e3e4e8; --soft:#f7f6f3; --card:#fff;
+  --teal:#0f766e; --teal-soft:#e6f2f0; --teal-line:#9dcfc8;
+  --indigo:#3b4cca; --indigo-soft:#eceefb;
+  --amber:#a85a06; --amber-soft:#fbf0e0; --amber-line:#e6cba0;
+  --red:#b3261e; --red-soft:#fbeae8;
+  --blue:#1d4ed8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#e9e7e2; color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+.app{max-width:760px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--card);display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:9px 16px 7px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.count{font-size:12.5px;color:var(--muted);direction:ltr;font-variant-numeric:tabular-nums}
+.track{height:3px;background:var(--line);border-radius:2px;margin-top:7px;overflow:hidden}
+.bar{height:100%;width:10%;background:var(--teal);border-radius:2px;transition:width .35s ease}
+main{flex:1;padding:16px 16px 132px}
+.slide{display:none}
+.slide.active{display:block}
+.kicker{font-size:12px;letter-spacing:.06em;color:var(--teal);font-weight:700;margin:0 0 2px}
+.kicker.n{color:var(--muted);font-weight:600;letter-spacing:0}
+h2{font-size:23px;line-height:1.4;margin:2px 0 2px;font-weight:800;letter-spacing:-.2px}
+.en{display:inline-block;direction:ltr;font-size:12.5px;color:var(--muted);letter-spacing:.05em;margin-bottom:8px}
+.lede{font-size:15.5px;margin:0 0 12px;color:#31363d}
+figure{margin:0 0 10px}
+svg{width:100%;height:auto;display:block;overflow:visible;max-width:540px;margin:0 auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.take{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;margin:12px 0 0}
+.take b{font-weight:700}
+.dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-top:9px}
+.add{display:inline-block;font-size:10.5px;line-height:1;padding:3px 6px;border-radius:6px;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line);vertical-align:middle;margin-inline-start:5px;font-weight:700;letter-spacing:.02em}
+details.gloss{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+details.gloss summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px;list-style:none}
+details.gloss summary::-webkit-details-marker{display:none}
+details.gloss summary::before{content:"＋ ";font-weight:700}
+details.gloss[open] summary::before{content:"− "}
+details.gloss dl{margin:8px 0 0}
+details.gloss dt{font-weight:700;margin-top:8px;direction:ltr;text-align:right}
+details.gloss dd{margin:1px 0 0;color:#3a4048}
+.replay{margin-top:10px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.replay:active{background:var(--soft)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid var(--line);z-index:30}
+.btn{flex:1;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px 10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:disabled{opacity:.3;cursor:default}
+.slide .a{animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.75,.3,1);animation-fill-mode:both;animation-play-state:paused;transform-box:view-box}
+.slide.go .a{animation-play-state:running}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{opacity:0;transform:scale(.82)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:var(--len,60)}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes flash{0%{opacity:0}35%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .slide .a{animation-duration:.001s!important;animation-delay:0s!important}
+}
+.box{fill:#fff;stroke:#c9ccd2;stroke-width:1.6}
+.box-soft{fill:var(--soft);stroke:#d5d7db;stroke-width:1.4}
+.chip{fill:#fff;stroke:var(--teal);stroke-width:1.6}
+.link{stroke:#c6c9cf;stroke-width:2;fill:none}
+.link-teal{stroke:var(--teal-line);stroke-width:2;fill:none}
+.link-dash{stroke:#c6c9cf;stroke-width:2;fill:none;stroke-dasharray:5 5}
+.t-mid{text-anchor:middle;dominant-baseline:middle}
+.t-end{text-anchor:end;dominant-baseline:middle}
+.t-rs{text-anchor:start;dominant-baseline:middle}
+.lbl{font-size:15px;font-weight:700;fill:var(--ink)}
+.lbl-sm{font-size:12px;fill:var(--muted)}
+.lbl-ar{font-size:13px;fill:var(--ink);font-weight:600}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;fill:var(--ink);direction:ltr}
+.mono-s{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:10.5px;fill:var(--muted);direction:ltr}
+.tag{font-size:11.5px;font-weight:700;fill:var(--teal)}
+.quiz .q{border-top:1px solid var(--line);padding:16px 0 4px}
+.quiz .q:first-of-type{border-top:0;padding-top:4px}
+.q-text{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;font-weight:700;margin:0 0 10px;line-height:1.5}
+.q-num{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;margin-top:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:right;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;font:inherit;font-size:14.5px;line-height:1.45;color:var(--ink);cursor:pointer}
+.opt:active{background:var(--soft)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#0f766e;background:#e6f2f0;color:#0b5f59;font-weight:700}
+.opt.wrong{border-color:#b3261e;background:#fbeae8;color:#8f1d17}
+.why{font-size:13.5px;margin:9px 0 0;padding:9px 11px;border-radius:10px;background:var(--soft);color:#3a4048;line-height:1.6}
+.why.ok{background:#e6f2f0;color:#0b5f59}
+.why.no{background:#fbeae8;color:#8f1d17}
+.score{font-size:14px;color:#3a4048;margin:18px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--soft);font-weight:700}
+.back{display:inline-block;font-size:13px;color:var(--teal);text-decoration:none;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <span class="brand">IT Career Roadmap · 1 · شرح مصوّر من فيديو محمود عبدالوهاب</span>
+      <span class="count" id="count">1 / 10</span>
+    </div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+  </header>
+  <main id="main">
+<!-- ============ 1 · العنوان ============ -->
+<section class="slide" data-slide="1">
+  <p class="kicker n">Roadmap 1 · الخطوات الخمس</p>
+  <h2>عمر قرر يبدأ IT من الصفر</h2>
+  <p class="en">five steps, in order</p>
+  <p class="lede">عمر قعد شهرين يتنقل بين كورسات على يوتيوب. اتعلم حاجات كتير، ونسي نصها، ولسه مش عارف يبدأ منين. الفيديو ده مش بيديله كورسات جديدة. بيديله ترتيب.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 250" role="img" aria-label="خمس خطوات بالترتيب: الأساسيات، الشبكة، الشركة، الإيد، السوق">
+      <g class="a" style="animation-name:rise;animation-delay:.15s">
+        <rect class="box-soft" x="30" y="8" width="340" height="40" rx="10"/>
+        <text class="lbl-ar t-mid" x="190" y="28">الأساسيات · Hardware و OS</text>
+        <circle cx="352" cy="28" r="13" fill="#fff" stroke="#9dcfc8" stroke-width="1.6"/>
+        <text class="mono t-mid" x="352" y="28.5" style="font-size:12px;fill:#0f766e;font-weight:700">1</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.35s">
+        <rect x="30" y="56" width="340" height="40" rx="10" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="190" y="76">الشبكة · Networking</text>
+        <circle cx="352" cy="76" r="13" fill="#fff" stroke="#9dcfc8" stroke-width="1.6"/>
+        <text class="mono t-mid" x="352" y="76.5" style="font-size:12px;fill:#0f766e;font-weight:700">2</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.55s">
+        <rect x="30" y="104" width="340" height="40" rx="10" fill="#eceefb" stroke="#b9bef0" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="190" y="124">الشركة · Windows Server و AD</text>
+        <circle cx="352" cy="124" r="13" fill="#fff" stroke="#b9bef0" stroke-width="1.6"/>
+        <text class="mono t-mid" x="352" y="124.5" style="font-size:12px;fill:#3b4cca;font-weight:700">3</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.75s">
+        <rect x="30" y="152" width="340" height="40" rx="10" fill="#fbf0e0" stroke="#e6cba0" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="190" y="172">الإيد · Labs ومشاريع</text>
+        <circle cx="352" cy="172" r="13" fill="#fff" stroke="#e6cba0" stroke-width="1.6"/>
+        <text class="mono t-mid" x="352" y="172.5" style="font-size:12px;fill:#a85a06;font-weight:700">4</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.95s">
+        <rect x="30" y="200" width="340" height="40" rx="10" fill="#fbeae8" stroke="#e8b6b1" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="190" y="220">السوق · CV وشغل Junior</text>
+        <circle cx="352" cy="220" r="13" fill="#fff" stroke="#e8b6b1" stroke-width="1.6"/>
+        <text class="mono t-mid" x="352" y="220.5" style="font-size:12px;fill:#b3261e;font-weight:700">5</text>
+      </g>
+    </svg>
+    <figcaption>الخمس خطوات دي هي هيكل الفيديو كله. الشرائح الجاية بتاخد خطوة خطوة.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الفيديو مش بيقولك تتعلم إيه. بيقولك <b>بالترتيب إيه</b>.</span></div>
+</section>
+
+<!-- ============ 2 · ليه الترتيب ============ -->
+<section class="slide" data-slide="2">
+  <p class="kicker">المشكلة</p>
+  <h2>المشكلة مش نقص الكورسات</h2>
+  <p class="en">why a roadmap, not a course list</p>
+  <p class="lede">عمر عنده كورسات أكتر من الوقت اللي عنده. المشكلة إن كل كورس بيفترض إنك خلصت اللي قبله، ومحدش قاله هو فين في الطريق.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 210" role="img" aria-label="نفس المحتوى: مبعتر على اليمين، ومرتّب على الشمال">
+      <text class="lbl-sm t-mid" x="290" y="14" style="fill:#b3261e;font-weight:700">كورسات عشوائية</text>
+      <text class="lbl-sm t-mid" x="105" y="14" style="fill:#0f766e;font-weight:700">مسار واحد</text>
+      <g class="a" style="animation-name:fade;animation-delay:.2s">
+        <rect x="215" y="34" width="70" height="26" rx="6" fill="#fbeae8" stroke="#e8b6b1" stroke-width="1.3" transform="rotate(-7 250 47)"/>
+        <rect x="300" y="30" width="76" height="26" rx="6" fill="#fbeae8" stroke="#e8b6b1" stroke-width="1.3" transform="rotate(5 338 43)"/>
+        <rect x="232" y="80" width="64" height="26" rx="6" fill="#fbeae8" stroke="#e8b6b1" stroke-width="1.3" transform="rotate(9 264 93)"/>
+        <rect x="308" y="92" width="72" height="26" rx="6" fill="#fbeae8" stroke="#e8b6b1" stroke-width="1.3" transform="rotate(-6 344 105)"/>
+        <rect x="252" y="146" width="88" height="26" rx="6" fill="#fbeae8" stroke="#e8b6b1" stroke-width="1.3" transform="rotate(-3 296 159)"/>
+        <text class="mono-s t-mid" x="250" y="52">OS</text>
+        <text class="mono-s t-mid" x="338" y="48">AD</text>
+        <text class="mono-s t-mid" x="264" y="98">CV</text>
+        <text class="mono-s t-mid" x="344" y="110">DNS</text>
+        <text class="mono-s t-mid" x="296" y="164">LAB</text>
+        <text class="lbl t-mid" x="296" y="196" style="fill:#b3261e">؟</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.45s">
+        <rect x="40" y="34" width="130" height="26" rx="6" fill="#fff" stroke="#9dcfc8" stroke-width="1.4"/>
+        <rect x="40" y="68" width="130" height="26" rx="6" fill="#fff" stroke="#9dcfc8" stroke-width="1.4"/>
+        <rect x="40" y="102" width="130" height="26" rx="6" fill="#fff" stroke="#9dcfc8" stroke-width="1.4"/>
+        <rect x="40" y="136" width="130" height="26" rx="6" fill="#fff" stroke="#9dcfc8" stroke-width="1.4"/>
+        <rect x="40" y="170" width="130" height="26" rx="6" fill="#fff" stroke="#9dcfc8" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="105" y="47">الأساسيات</text>
+        <text class="lbl-ar t-mid" x="105" y="81">الشبكة</text>
+        <text class="lbl-ar t-mid" x="105" y="115">السيرفر</text>
+        <text class="lbl-ar t-mid" x="105" y="149">اللاب</text>
+        <text class="lbl-ar t-mid" x="105" y="183">الشغل</text>
+        <path class="link-teal" d="M105 60 V66" />
+        <path class="link-teal" d="M105 94 V100" />
+        <path class="link-teal" d="M105 128 V134" />
+        <path class="link-teal" d="M105 162 V168" />
+      </g>
+      <line x1="196" y1="24" x2="196" y2="200" stroke="#e3e4e8" stroke-width="1.4" stroke-dasharray="4 5"/>
+    </svg>
+    <figcaption>نفس المحتوى في الناحيتين. الفرق كله في الترتيب.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الكورسات من غير ترتيب زي قطع موبيليا مكبوبة على الأرض من غير كتالوج: القطع كلها موجودة، بس مش هتعرف تركّب.</span></div>
+</section>
+
+<!-- ============ 3 · خطوة 1 ============ -->
+<section class="slide" data-slide="3">
+  <p class="kicker">خطوة 1 من 5</p>
+  <h2>قبل أي حاجة: الكمبيوتر نفسه</h2>
+  <p class="en">hardware &amp; operating system basics</p>
+  <p class="lede">أول خطوة في الفيديو: تفهم أساسيات الكمبيوتر، الهاردوير، وأنظمة التشغيل. مش تفاصيل، بس تعرف الحاجة بتشتغل إزاي.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 190" role="img" aria-label="طبقات: الهاردوير تحت، الـOperating System في النص، البرامج فوق">
+      <g class="a" style="animation-name:rise;animation-delay:.2s">
+        <rect class="box-soft" x="50" y="140" width="300" height="38" rx="9"/>
+        <text class="lbl-ar t-mid" x="200" y="159">Hardware · CPU، RAM، Disk</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.45s">
+        <rect x="50" y="96" width="300" height="38" rx="9" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="200" y="115">Operating System · Windows</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.7s">
+        <rect x="50" y="52" width="300" height="38" rx="9" fill="#eceefb" stroke="#b9bef0" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="200" y="71">البرامج اللي الموظف بيستخدمها</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.95s">
+        <path class="link-teal" d="M200 140 V136"/>
+        <path class="link-teal" d="M200 96 V92"/>
+        <text class="lbl-sm t-mid" x="200" y="30">كل حاجة فوق مبنية على اللي تحتها</text>
+      </g>
+    </svg>
+    <figcaption>لو مش فاهم الطبقة اللي تحت، كل مشكلة فوق هتبان لغز.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>زي الميكانيكي: مش هتصلّح عربية قبل ما تعرف الموتور والفتيس فين.</span></div>
+  <details class="gloss">
+    <summary>المصطلحات</summary>
+    <dl>
+      <dt>Hardware</dt><dd>القطع اللي بتلمسها: المعالج، الرام، الهارد.</dd>
+      <dt>Operating System</dt><dd>البرنامج اللي بينظّم العتاد ويشغّل البرامج. أشهره Windows.</dd>
+    </dl>
+  </details>
+</section>
+<!-- ============ 4 · خطوة 2 ============ -->
+<section class="slide" data-slide="4">
+  <p class="kicker">خطوة 2 من 5</p>
+  <h2>بعدها الشبكة: الأربع كلمات دول</h2>
+  <p class="en">networking · IP, DNS, DHCP, Subnetting</p>
+  <p class="lede">الفيديو بيسمّي أربع حاجات في الخطوة التانية: IP، DNS، DHCP، Subnetting. دي مش مصطلحات تحفظها، دي أربع إجابات على أربع أسئلة.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 226" role="img" aria-label="أربع مصطلحات: IP، DNS، DHCP، Subnetting ومعنى كل واحد">
+      <g class="a" style="animation-name:pop;animation-delay:.15s">
+        <rect class="box" x="208" y="8" width="176" height="96" rx="11"/>
+        <text class="mono t-mid" x="296" y="32" style="font-size:14px;font-weight:700;fill:#0f766e">IP</text>
+        <text class="lbl-ar t-mid" x="296" y="58">رقم البيت بتاع الجهاز</text>
+        <text class="lbl-sm t-mid" x="296" y="80">مين الجهاز على الشبكة؟</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.3s">
+        <rect class="box" x="16" y="8" width="176" height="96" rx="11"/>
+        <text class="mono t-mid" x="104" y="32" style="font-size:14px;font-weight:700;fill:#3b4cca">DNS</text>
+        <text class="lbl-ar t-mid" x="104" y="58">دليل التليفونات</text>
+        <text class="lbl-sm t-mid" x="104" y="80">الاسم ده رقمه إيه؟</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.45s">
+        <rect class="box" x="208" y="118" width="176" height="96" rx="11"/>
+        <text class="mono t-mid" x="296" y="142" style="font-size:14px;font-weight:700;fill:#a85a06">DHCP</text>
+        <text class="lbl-ar t-mid" x="296" y="168">موزّع الأرقام</text>
+        <text class="lbl-sm t-mid" x="296" y="190">مين اللي بيدّي الأرقام؟</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.6s">
+        <rect class="box" x="16" y="118" width="176" height="96" rx="11"/>
+        <text class="mono t-mid" x="104" y="142" style="font-size:14px;font-weight:700;fill:#b3261e">Subnetting</text>
+        <text class="lbl-ar t-mid" x="104" y="168">تقسيم الكومباوند</text>
+        <text class="lbl-sm t-mid" x="104" y="190">الشبكة الكبيرة تتقسم إزاي؟</text>
+      </g>
+    </svg>
+    <figcaption>كل كلمة منهم بتجاوب سؤال واحد. الأربعة مع بعض = صورة الشبكة.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الترتيب هنا مش مهم زي الخطوة نفسها: الشبكة قبل السيرفر، لأن السيرفر بيقع لو الشبكة مش مفهومة.</span></div>
+  <details class="gloss">
+    <summary>المصطلحات</summary>
+    <dl>
+      <dt>IP address</dt><dd>عنوان رقمي للجهاز على الشبكة.</dd>
+      <dt>DNS</dt><dd>بيترجم الاسم (google.com) لعنوان IP.</dd>
+      <dt>DHCP</dt><dd>بيدّي الأجهزة عناوين IP تلقائي بدل ما تتكتب بإيدك.</dd>
+      <dt>Subnetting</dt><dd>تقسيم الشبكة الكبيرة لأجزاء أصغر منفصلة.</dd>
+    </dl>
+  </details>
+</section>
+
+<!-- ============ 5 · خطوة 3 ============ -->
+<section class="slide" data-slide="5">
+  <p class="kicker">خطوة 3 من 5</p>
+  <h2>بعدها الشركة: Windows Server و Active Directory</h2>
+  <p class="en">how companies manage devices and people</p>
+  <p class="lede">الخطوة التالتة بتجاوب سؤال أكبر: الشركات بتدير أجهزة وموظفين إزاي؟ الإجابة في الفيديو: Windows Server و Active Directory.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 200" role="img" aria-label="الموظفون على اليمين، Active Directory في النص، الأجهزة والصلاحيات على الشمال">
+      <g class="a" style="animation-name:rise;animation-delay:.15s">
+        <rect class="box-soft" x="286" y="46" width="96" height="108" rx="10"/>
+        <text class="lbl-ar t-mid" x="334" y="70">الموظفين</text>
+        <circle cx="318" cy="96" r="7" fill="#fff" stroke="#c9ccd2" stroke-width="1.5"/>
+        <circle cx="350" cy="96" r="7" fill="#fff" stroke="#c9ccd2" stroke-width="1.5"/>
+        <circle cx="318" cy="122" r="7" fill="#fff" stroke="#c9ccd2" stroke-width="1.5"/>
+        <circle cx="350" cy="122" r="7" fill="#fff" stroke="#c9ccd2" stroke-width="1.5"/>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.4s">
+        <rect x="140" y="62" width="112" height="76" rx="11" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.6"/>
+        <text class="lbl-ar t-mid" x="196" y="88">Active</text>
+        <text class="lbl-ar t-mid" x="196" y="106">Directory</text>
+        <text class="mono-s t-mid" x="196" y="126">Windows Server</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.65s">
+        <rect class="box-soft" x="16" y="46" width="96" height="108" rx="10"/>
+        <text class="lbl-ar t-mid" x="64" y="70">الأجهزة</text>
+        <rect x="36" y="88" width="56" height="34" rx="4" fill="#fff" stroke="#c9ccd2" stroke-width="1.4"/>
+        <rect x="52" y="126" width="24" height="5" rx="2" fill="#d5d7db"/>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.85s">
+        <path class="link-dash" d="M286 100 H254"/>
+        <path class="link-dash" d="M140 100 H114"/>
+        <text class="lbl-sm t-mid" x="200" y="168" style="fill:#0f766e">كل جهاز وكل موظف بيتسجّل في مكان واحد</text>
+      </g>
+    </svg>
+    <figcaption>في الشركة مفيش جهاز بيتظبط لوحده. فيه مكان واحد بيعرف مين موجود وإيه صلاحيته.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الـActive Directory زي دفتر شغل الشركة: مين الموظف، وعنده صلاحية على إيه، وعلى أنهي جهاز.</span></div>
+  <details class="gloss">
+    <summary>المصطلحات</summary>
+    <dl>
+      <dt>Windows Server</dt><dd>نسخة Windows مخصّصة تشغّل خدمات الشركة.</dd>
+      <dt>Active Directory</dt><dd>دفتر حسابات الشركة: المستخدمين، الأجهزة، والصلاحيات.</dd>
+    </dl>
+  </details>
+</section>
+
+<!-- ============ 6 · خطوة 4 ============ -->
+<section class="slide" data-slide="6">
+  <p class="kicker">خطوة 4 من 5</p>
+  <h2>بعدها إيدك: لاب ومشاريع صغيرة</h2>
+  <p class="en">practice instead of more watching</p>
+  <p class="lede">عمر كان بيخلص كورس ويدخل اللي بعده على طول. الخطوة الرابعة بتقول: قِف. اعمل لاب بإيدك.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 210" role="img" aria-label="حلقة التطبيق: اتعلم، طبّق، اغلط، صلّح">
+      <g class="a" style="animation-name:rise;animation-delay:.15s">
+        <rect class="box-soft" x="216" y="24" width="164" height="60" rx="10"/>
+        <text class="lbl-ar t-mid" x="298" y="46">اتفرّج على كورس</text>
+        <text class="lbl-sm t-mid" x="298" y="68">وبعده كورس تاني</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.35s">
+        <rect x="216" y="118" width="164" height="60" rx="10" fill="#fbeae8" stroke="#e8b6b1" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="298" y="140">بتنسى</text>
+        <text class="lbl-sm t-mid" x="298" y="162">مفيش حاجة ثابتة</text>
+      </g>
+      <path class="link" d="M298 84 V116"/>
+      <g class="a" style="animation-name:rise;animation-delay:.55s">
+        <rect x="20" y="24" width="164" height="60" rx="10" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="102" y="46">تعلم ← طبّق</text>
+        <text class="lbl-sm t-mid" x="102" y="68">لاب صغير على جهازك</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.75s">
+        <rect x="20" y="118" width="164" height="60" rx="10" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="102" y="140">اغلط ← صلّح</text>
+        <text class="lbl-sm t-mid" x="102" y="162">الغلط هو اللي بيثبّت</text>
+      </g>
+      <path class="link-teal" d="M102 84 V116"/>
+      <path class="link-teal" d="M186 148 H214" stroke-dasharray="4 4"/>
+      <text class="lbl-sm t-mid" x="200" y="200" style="fill:#0f766e">حلقة مقفولة، مش خط مستقيم</text>
+    </svg>
+    <figcaption>اللي بيتعلم بالكورس بس بيتقدّم في المشاهدة. اللي بيعمل لاب بيتقدّم في المهارة.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>زي السواقة: فيديو عن الدبرياج مش هيخليك تسوق. أول مرة تسوق فيها هي أول مرة تتعلم فعلاً.</span></div>
+  <details class="gloss">
+    <summary>المصطلحات</summary>
+    <dl>
+      <dt>Lab</dt><dd>بيئة تجريب آمنة (جهاز وهمي أو Virtual Machine) بتطبّق فيها من غير ما تخرب حاجة.</dd>
+    </dl>
+  </details>
+</section>
+<!-- ============ 7 · خطوة 5 ============ -->
+<section class="slide" data-slide="7">
+  <p class="kicker">خطوة 5 من 5</p>
+  <h2>وفي الآخر: CV وشغل Junior</h2>
+  <p class="en">cv, applying, and keeping on learning</p>
+  <p class="lede">آخر خطوة في الفيديو حاجتين في نفس الوقت: تجهّز الـCV وتقدّم على شغل junior، وفي نفس الوقت تكمّل تطوير نفسك.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 190" role="img" aria-label="المشاريع تتحول لسيرة، والسيرة بتفتح باب الشغل، والشغل بيكمل التعلم">
+      <g class="a" style="animation-name:rise;animation-delay:.15s">
+        <rect class="box-soft" x="282" y="40" width="100" height="76" rx="9"/>
+        <text class="lbl-ar t-mid" x="332" y="64">اللاب</text>
+        <text class="lbl-sm t-mid" x="332" y="86">حاجة عملتها</text>
+        <text class="lbl-sm t-mid" x="332" y="104">بإيدك</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.35s">
+        <rect class="box" x="156" y="40" width="100" height="76" rx="9"/>
+        <text class="mono t-mid" x="206" y="64" style="font-size:13px;font-weight:700;fill:#0f766e">CV</text>
+        <text class="lbl-sm t-mid" x="206" y="86">إثبات مش نيّة</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.55s">
+        <rect x="30" y="40" width="100" height="76" rx="9" fill="#eceefb" stroke="#b9bef0" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="80" y="64">Junior</text>
+        <text class="lbl-sm t-mid" x="80" y="86">أول شغل</text>
+        <text class="lbl-sm t-mid" x="80" y="104">حقيقي</text>
+      </g>
+      <path class="link" d="M282 78 H260"/>
+      <path class="link" d="M156 78 H134"/>
+      <path class="link-teal" d="M80 116 V140 H332 V116" stroke-dasharray="4 4"/>
+      <text class="lbl-sm t-mid" x="206" y="156" style="fill:#0f766e">وتفضل تتعلّم بعد ما تشتغل</text>
+      <text class="lbl-sm t-mid" x="206" y="176">مفيش خطوة اسمها «خلصت»</text>
+    </svg>
+    <figcaption>الـCV بيمشي وراه اللاب، مش العكس. الأول تعمل، بعدها تتحكي.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>زي الحدّاد: بيوري الناس الشغل اللي عمله، مش يوصف لهم الأدوات اللي عنده.</span></div>
+  <details class="gloss">
+    <summary>المصطلحات</summary>
+    <dl>
+      <dt>Junior</dt><dd>المستوى الأول في السلم الوظيفي. مش مطلوب فيه إنك خبير، مطلوب إنك جاهز تتعلم وتنفّذ.</dd>
+    </dl>
+  </details>
+</section>
+
+<!-- ============ 8 · الخريطة كاملة ============ -->
+<section class="slide" data-slide="8">
+  <p class="kicker">الخريطة كاملة</p>
+  <h2>الخمس خطوات في شاشة واحدة</h2>
+  <p class="en">the whole roadmap</p>
+  <p class="lede">لو نسيت كل حاجة، افتكر العمود التاني: كل خطوة بتطلّعك بإيه.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 296" role="img" aria-label="جدول الخمس خطوات ونتيجة كل خطوة">
+      <g class="a" style="animation-name:fade;animation-delay:.1s">
+        <text class="lbl-sm t-mid" x="310" y="14" style="font-weight:700">الخطوة</text>
+        <text class="lbl-sm t-mid" x="120" y="14" style="font-weight:700">بتطلّعك بإيه</text>
+        <line x1="16" y1="24" x2="384" y2="24" stroke="#e3e4e8" stroke-width="1.4"/>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.25s">
+        <rect x="16" y="32" width="368" height="44" rx="8" fill="#f7f6f3" stroke="#e3e4e8" stroke-width="1.2"/>
+        <text class="lbl-ar t-mid" x="310" y="54">الأساسيات</text>
+        <text class="lbl-sm t-mid" x="120" y="54">تعرف الجهاز بيشتغل إزاي</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.4s">
+        <rect x="16" y="80" width="368" height="58" rx="8" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.2"/>
+        <text class="lbl-ar t-mid" x="310" y="109">الشبكة</text>
+        <text class="lbl-sm t-mid" x="120" y="98">تفهم الأربع كلمات:</text>
+        <text class="mono-s t-mid" x="120" y="120" style="font-size:11.5px;fill:#3a4048">IP · DNS · DHCP · Subnetting</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.55s">
+        <rect x="16" y="142" width="368" height="44" rx="8" fill="#eceefb" stroke="#b9bef0" stroke-width="1.2"/>
+        <text class="lbl-ar t-mid" x="310" y="164">السيرفر</text>
+        <text class="lbl-sm t-mid" x="120" y="164">تعرف الشركة بتدير موظفين وأجهزة إزاي</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.7s">
+        <rect x="16" y="190" width="368" height="44" rx="8" fill="#fbf0e0" stroke="#e6cba0" stroke-width="1.2"/>
+        <text class="lbl-ar t-mid" x="310" y="212">اللاب</text>
+        <text class="lbl-sm t-mid" x="120" y="212">مهارة ثابتة، ومشاهدة اتنسيت</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.85s">
+        <rect x="16" y="238" width="368" height="44" rx="8" fill="#fbeae8" stroke="#e8b6b1" stroke-width="1.2"/>
+        <text class="lbl-ar t-mid" x="310" y="260">السوق</text>
+        <text class="lbl-sm t-mid" x="120" y="260">CV فيه شغل حقيقي، وأول وظيفة Junior</text>
+      </g>
+    </svg>
+    <figcaption>الخريطة كلها في الفيديو أقل من دقيقة. الطول مش دليل العمق.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>لو حسيت إنك واقف: ارجع للخطوة اللي قبلها. غالبًا انت مش محتاج كورس جديد، محتاج الخطوة الناقصة.</span></div>
+</section>
+
+<!-- ============ 9 · الرسالة ============ -->
+<section class="slide" data-slide="9">
+  <p class="kicker">الرسالة</p>
+  <h2>مش مطلوب تكون خبير عشان تبدأ</h2>
+  <p class="en">the line the whole video is built on</p>
+  <p class="lede">آخر حاجة في الفيديو هي أهم حاجة: مش مطلوب منك تبقى خبير في كل حاجة عشان تبدأ. المطلوب تلاتة بس.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 176" role="img" aria-label="ثلاثة شروط للبدء: تفهم الأساسيات، تعرف تطبّق، عندك استعداد تتعلم">
+      <g class="a" style="animation-name:pop;animation-delay:.15s">
+        <rect x="270" y="20" width="114" height="86" rx="11" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.5"/>
+        <text class="lbl-ar t-mid" x="327" y="56">تفهم</text>
+        <text class="lbl-ar t-mid" x="327" y="78">الأساسيات</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.35s">
+        <rect x="143" y="20" width="114" height="86" rx="11" fill="#eceefb" stroke="#b9bef0" stroke-width="1.5"/>
+        <text class="lbl-ar t-mid" x="200" y="56">تعرف</text>
+        <text class="lbl-ar t-mid" x="200" y="78">تطبّق</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.55s">
+        <rect x="16" y="20" width="114" height="86" rx="11" fill="#fbf0e0" stroke="#e6cba0" stroke-width="1.5"/>
+        <text class="lbl-ar t-mid" x="73" y="56">عندك</text>
+        <text class="lbl-ar t-mid" x="73" y="78">استعداد تتعلم</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.75s">
+        <text class="lbl-sm t-mid" x="200" y="132">مش مطلوب: تكون خبير · تحفظ كل حاجة · تخلص كل الكورسات الأول</text>
+        <text class="mono-s t-mid" x="200" y="156">basics + practice + willingness</text>
+      </g>
+    </svg>
+    <figcaption>التلاتة دول شروط بداية، مش شروط وصول.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الخبير كان مبتدئ مشي على نفس الخمس خطوات. الفرق الوحيد إنه مقلبش فيهم.</span></div>
+</section>
+<!-- ============ 10 · اختبر نفسك ============ -->
+<section class="slide" data-slide="10">
+  <p class="kicker">اختبر نفسك</p>
+  <h2>7 أسئلة على اللي شفته</h2>
+  <p class="en">self-check</p>
+  <p class="lede">كل سؤال ليه إجابة واحدة صح. أول ما تختار، هتعرف صح ولا غلط وليه.</p>
+  <div class="quiz" id="quiz">
+    <div class="q" data-answer="0" data-why="الفيديو بيبدأ بالأساسيات لأن كل اللي بعدها مبني عليها: الشبكة والسيرفر من غير فهم الجهاز ونظام التشغيل بيبقوا حفظ.">
+      <p class="q-text"><span class="q-num">1</span><span>الخطوة الأولى في ترتيب الفيديو إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">أساسيات الكمبيوتر والهاردوير وأنظمة التشغيل</button>
+        <button class="opt" type="button">الشبكة والـSubnetting</button>
+        <button class="opt" type="button">تجهيز الـCV والتقديم</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="دي الأربع كلمات اللي الفيديو بيسمّيها بالاسم في خطوة الشبكة، وكل واحدة منهم بتجاوب سؤال مختلف.">
+      <p class="q-text"><span class="q-num">2</span><span>المصطلحات اللي بتيجي في خطوة الشبكة إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">CPU و RAM و Disk</button>
+        <button class="opt" type="button">VLAN و STP و OSPF</button>
+        <button class="opt" type="button">IP و DNS و DHCP و Subnetting</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1" data-why="الـDHCP هو اللي بيدّي الجهاز عنوانه تلقائي أول ما يدخل الشبكة، والـDNS بيعمل حاجة تانية خالص: بيترجم الأسماء لأرقام.">
+      <p class="q-text"><span class="q-num">3</span><span>الـDHCP بيعمل إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">بيترجم اسم الموقع لعنوان IP</button>
+        <button class="opt" type="button">بيدّي الأجهزة عناوين IP تلقائي</button>
+        <button class="opt" type="button">بيقسم الشبكة لأجزاء أصغر</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="الخطوة الرابعة مش كورس زيادة. الفيديو بيقول: طبّق بإيدك واعمل لاب ومشاريع صغيرة بدل ما تفضل تتفرج على كورسات بس.">
+      <p class="q-text"><span class="q-num">4</span><span>ليه الخطوة الرابعة لاب ومشروع، مش كورس تاني؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">لأن الكورسات بتخلص بسرعة</button>
+        <button class="opt" type="button">لأن اللاب أسرع من الكورس</button>
+        <button class="opt" type="button">لأن التطبيق بيثبّت اللي اتعلمته</button>
+      </div>
+    </div>
+    <div class="q" data-answer="0" data-why="الفيديو بيقول إن الشركات بتدير أجهزتها وموظفيها بـWindows Server و Active Directory، والـAD هو المكان اللي بيتسجّل فيه الموظف وصلاحيته.">
+      <p class="q-text"><span class="q-num">5</span><span>الـActive Directory بيدير إيه في الشركة؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">الموظفين والأجهزة والصلاحيات</button>
+        <button class="opt" type="button">الفواتير والحسابات</button>
+        <button class="opt" type="button">سرعة الإنترنت</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1" data-why="ده نص كلام الفيديو: مش مطلوب منك تبقى خبير في كل حاجة عشان تبدأ. المطلوب الأساسيات والتطبيق والاستعداد للتعلم.">
+      <p class="q-text"><span class="q-num">6</span><span>إيه اللي <b>مش</b> مطلوب منك عشان تبدأ؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">إنك تفهم الأساسيات</button>
+        <button class="opt" type="button">إنك تكون خبير في كل حاجة</button>
+        <button class="opt" type="button">إنك تكون عارف تطبّق</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="الفيديو بيقول صريح: خمس خطوات همشي عليهم ومش هضيع وقتي في كورسات عشوائية. القيمة في الترتيب، مش في كمية المحتوى.">
+      <p class="q-text"><span class="q-num">7</span><span>لو مش عارف تبدأ منين، الفيديو بيقول تعمل إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">خد أطول كورس متاح</button>
+        <button class="opt" type="button">ابدأ بالشهادات على طول</button>
+        <button class="opt" type="button">امشي على ترتيب الخمس خطوات بدل كورسات عشوائية</button>
+      </div>
+    </div>
+    <p class="score" id="score" role="status">جاوبت 0 من 7، وصح 0.</p>
+    <button class="replay" type="button" id="reset">↻ جرّب من الأول</button>
+  </div>
+  <div class="take"><span class="dot"></span><span>المصدر: فيديو محمود عبدالوهاب، «لو هبدأ IT من الصفر النهارده، دي الـ5 خطوات اللي همشي عليها (Roadmap 1)» (0:53). الملخص من النص الكامل للفيديو.</span></div>
+  <a class="back" href="../index.html">← كل ملخصات القناة</a>
+</section>
+  </main>
+  <nav class="nav">
+    <button class="btn" id="prev" type="button">السابق</button>
+    <button class="btn primary" id="next" type="button">التالي</button>
+  </nav>
+</div>
+<script>
+(function(){
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  var count = document.getElementById('count');
+  var bar = document.getElementById('bar');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var TOTAL = document.querySelectorAll('.q').length;
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, k){
+      s.classList.toggle('active', k === i);
+      s.classList.remove('go');
+    });
+    var s = slides[i];
+    void s.offsetWidth;
+    s.classList.add('go');
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    window.scrollTo(0, 0);
+    try { if (history.replaceState) history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  function replay(){
+    var s = slides[i];
+    s.classList.remove('go');
+    void s.offsetWidth;
+    s.classList.add('go');
+  }
+  prev.addEventListener('click', function(){ show(i - 1); });
+  next.addEventListener('click', function(){ show(i + 1); });
+  [].slice.call(document.querySelectorAll('[data-replay]')).forEach(function(b){
+    b.addEventListener('click', replay);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft' || e.key === 'PageDown') { show(i + 1); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageUp') { show(i - 1); }
+    else if (e.key === ' ') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'r' || e.key === 'R') { replay(); }
+  });
+  var sx = 0, sy = 0;
+  document.addEventListener('touchstart', function(e){
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive: true});
+  document.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 55) { show(dx < 0 ? i + 1 : i - 1); }
+  }, {passive: true});
+
+  var answered = 0, correct = 0;
+  var score = document.getElementById('score');
+  [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+    var ans = parseInt(q.getAttribute('data-answer'), 10);
+    var why = q.getAttribute('data-why');
+    var opts = [].slice.call(q.querySelectorAll('.opt'));
+    var done = false;
+    opts.forEach(function(btn, k){
+      btn.addEventListener('click', function(){
+        if (done) return;
+        done = true;
+        opts.forEach(function(o, j){
+          o.disabled = true;
+          if (j === ans) o.classList.add('right');
+          if (j === k && k !== ans) o.classList.add('wrong');
+        });
+        var note = document.createElement('p');
+        note.className = 'why ' + (k === ans ? 'ok' : 'no');
+        note.textContent = (k === ans ? 'صح. ' : 'مش صح. ') + why;
+        q.appendChild(note);
+        answered++;
+        if (k === ans) correct++;
+        score.textContent = 'جاوبت ' + answered + ' من ' + TOTAL + '، وصح ' + correct + '.';
+      });
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    answered = 0; correct = 0;
+    score.textContent = 'جاوبت 0 من ' + TOTAL + '، وصح 0.';
+    [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+      [].slice.call(q.querySelectorAll('.opt')).forEach(function(o){
+        o.disabled = false; o.classList.remove('right', 'wrong');
+      });
+      var w = q.querySelector('.why');
+      if (w) w.parentNode.removeChild(w);
+    });
+    replay();
+  });
+
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  show(isFinite(start) && start > 0 ? start - 1 : 0);
+})();
+</script>
+</body>
+</html>
