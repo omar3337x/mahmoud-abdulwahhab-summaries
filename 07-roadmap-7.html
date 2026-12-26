@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roadmap 7 · مفاهيم الشبكات في دقيقة · شرح مصوّر</title>
+<style>
+:root{
+  --ink:#14161a; --muted:#6c7480; --line:#e3e4e8; --soft:#f7f6f3; --card:#fff;
+  --teal:#0f766e; --teal-soft:#e6f2f0; --teal-line:#9dcfc8;
+  --indigo:#3b4cca; --indigo-soft:#eceefb;
+  --amber:#a85a06; --amber-soft:#fbf0e0; --amber-line:#e6cba0;
+  --red:#b3261e; --red-soft:#fbeae8;
+  --blue:#1d4ed8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#e9e7e2; color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+.app{max-width:760px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--card);display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:9px 16px 7px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.count{font-size:12.5px;color:var(--muted);direction:ltr;font-variant-numeric:tabular-nums}
+.track{height:3px;background:var(--line);border-radius:2px;margin-top:7px;overflow:hidden}
+.bar{height:100%;width:10%;background:var(--teal);border-radius:2px;transition:width .35s ease}
+main{flex:1;padding:16px 16px 132px}
+.slide{display:none}
+.slide.active{display:block}
+.kicker{font-size:12px;letter-spacing:.06em;color:var(--teal);font-weight:700;margin:0 0 2px}
+.kicker.n{color:var(--muted);font-weight:600;letter-spacing:0}
+h2{font-size:23px;line-height:1.4;margin:2px 0 2px;font-weight:800;letter-spacing:-.2px}
+.en{display:inline-block;direction:ltr;font-size:12.5px;color:var(--muted);letter-spacing:.05em;margin-bottom:8px}
+.lede{font-size:15.5px;margin:0 0 12px;color:#31363d}
+figure{margin:0 0 10px}
+svg{width:100%;height:auto;display:block;overflow:visible;max-width:540px;margin:0 auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.disc{font-size:12.5px;line-height:1.7;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 12px}
+.disc a{color:var(--teal);text-decoration:underline;font-weight:600}
+.take{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;margin:12px 0 0}
+.take b{font-weight:700}
+.dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-top:9px}
+.add{display:inline-block;font-size:10.5px;line-height:1;padding:3px 6px;border-radius:6px;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line);vertical-align:middle;margin-inline-start:5px;font-weight:700;letter-spacing:.02em}
+details.gloss{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+details.gloss summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px;list-style:none}
+details.gloss summary::-webkit-details-marker{display:none}
+details.gloss summary::before{content:"＋ ";font-weight:700}
+details.gloss[open] summary::before{content:"− "}
+details.gloss dl{margin:8px 0 0}
+details.gloss dt{font-weight:700;margin-top:8px;direction:ltr;text-align:right}
+details.gloss dd{margin:1px 0 0;color:#3a4048}
+.replay{margin-top:10px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.replay:active{background:var(--soft)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid var(--line);z-index:30}
+.btn{flex:1;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px 10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:disabled{opacity:.3;cursor:default}
+.slide .a{animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.75,.3,1);animation-fill-mode:both;animation-play-state:paused;transform-box:view-box}
+.slide.go .a{animation-play-state:running}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{opacity:0;transform:scale(.82)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:var(--len,60)}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes flash{0%{opacity:0}35%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .slide .a{animation-duration:.001s!important;animation-delay:0s!important}
+}
+.box{fill:#fff;stroke:#c9ccd2;stroke-width:1.6}
+.box-soft{fill:var(--soft);stroke:#d5d7db;stroke-width:1.4}
+.chip{fill:#fff;stroke:var(--teal);stroke-width:1.6}
+.link{stroke:#c6c9cf;stroke-width:2;fill:none}
+.link-teal{stroke:var(--teal-line);stroke-width:2;fill:none}
+.link-dash{stroke:#c6c9cf;stroke-width:2;fill:none;stroke-dasharray:5 5}
+.t-mid{text-anchor:middle;dominant-baseline:middle}
+.t-end{text-anchor:end;dominant-baseline:middle}
+.t-rs{text-anchor:start;dominant-baseline:middle}
+.lbl{font-size:15px;font-weight:700;fill:var(--ink)}
+.lbl-sm{font-size:12px;fill:var(--muted)}
+.lbl-ar{font-size:13px;fill:var(--ink);font-weight:600}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;fill:var(--ink);direction:ltr}
+.mono-s{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:10.5px;fill:var(--muted);direction:ltr}
+.tag{font-size:11.5px;font-weight:700;fill:var(--teal)}
+.quiz .q{border-top:1px solid var(--line);padding:16px 0 4px}
+.quiz .q:first-of-type{border-top:0;padding-top:4px}
+.q-text{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;font-weight:700;margin:0 0 10px;line-height:1.5}
+.q-num{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;margin-top:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:right;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;font:inherit;font-size:14.5px;line-height:1.45;color:var(--ink);cursor:pointer}
+.opt:active{background:var(--soft)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#0f766e;background:#e6f2f0;color:#0b5f59;font-weight:700}
+.opt.wrong{border-color:#b3261e;background:#fbeae8;color:#8f1d17}
+.why{font-size:13.5px;margin:9px 0 0;padding:9px 11px;border-radius:10px;background:var(--soft);color:#3a4048;line-height:1.6}
+.why.ok{background:#e6f2f0;color:#0b5f59}
+.why.no{background:#fbeae8;color:#8f1d17}
+.score{font-size:14px;color:#3a4048;margin:18px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--soft);font-weight:700}
+.back{display:inline-block;font-size:13px;color:var(--teal);text-decoration:none;margin-top:10px}
+.frame{margin:14px 0 12px}
+.frame .shot{position:relative;max-width:300px;margin:0 auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;line-height:0}
+.frame img{display:block;width:100%;height:auto}
+.frame svg.ov{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;overflow:visible}
+.frame figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.65;text-align:center}
+.frame figcaption a{color:var(--teal)}
+
+.homefab{position:fixed;bottom:78px;left:12px;z-index:60;background:#14161a;color:#fff;text-decoration:none;border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;gap:6px}
+.homefab:active{opacity:.85}
+.seriesnav{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;flex-wrap:wrap}
+.seriesnav a{color:#0f766e;text-decoration:none;font-weight:700}
+.seriesnav a:hover{text-decoration:underline}
+.seriesnav .sn-sep{color:#c7ccd3}
+.seriesnav .sn-cur{color:#6c7480}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Roadmap 7 · مفاهيم الشبكات في دقيقة · شرح مصوّر">
+<meta property="og:description" content="IP Address وSubnet Mask وDefault Gateway: تلات مصطلحات تخلّيك تفهم جهازك بيتكلم مع مين وإزاي، وتحدي الفيديو في الآخر.">
+<meta property="og:url" content="https://omar3337x.github.io/mahmoud-abdulwahhab-summaries/summaries/07-roadmap-7.html">
+<meta property="og:image" content="https://omar3337x.github.io/mahmoud-abdulwahhab-summaries/summaries/shot-rm7-ip.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://omar3337x.github.io/summaries/deck-extras.css">
+</head>
+<body>
+<a class="homefab" href="https://omar3337x.github.io/summaries/">⌂ الرئيسية</a>
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <span class="brand">IT Career Roadmap · 7 · شرح مصوّر من فيديو محمود عبدالوهاب</span>
+      <span class="count" id="count">1 / 8</span>
+    </div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <div class="seriesnav"><a href="06-roadmap-6.html">‹ حلقة 6</a><span class="sn-sep">·</span><span class="sn-cur">حلقة 7</span></div>
+  </header>
+  <main id="main">
+<section class="slide" data-slide="1">
+  <p class="kicker n">Roadmap 7 · الشبكات</p>
+  <h2>جهازك بيتكلم مع باقي الأجهزة إزاي؟</h2>
+  <p class="en">three terms before any networking course</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=aQL7Zdt9Gs0" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/@mahmoudabdulwahhab" target="_blank" rel="noopener">قناة محمود عبدالوهاب</a></p>
+  <p class="lede">قبل أي كورس شبكات، الفيديو بيقول إن في تلات مصطلحات لو مش فاهمهم هتحفظ الباقي كله من غير ما تفهمه.</p>
+  <figure>
+    <svg viewBox="0 0 400 160" role="img" aria-label="تلات مصطلحات أساسية في الشبكات">
+      <g class="a" style="animation-name:rise;animation-delay:.1s">
+        <rect class="box" x="270" y="10" width="115" height="62" rx="10"/>
+        <text class="lbl t-mid" x="327" y="32" style="font-size:12.5px">IP Address</text>
+        <text class="lbl-sm t-mid" x="327" y="54">عنوان الجهاز</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.25s">
+        <rect class="box" x="142" y="10" width="115" height="62" rx="10"/>
+        <text class="lbl t-mid" x="199" y="32" style="font-size:12.5px">Subnet Mask</text>
+        <text class="lbl-sm t-mid" x="199" y="54">نفس الشبكة؟</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.4s">
+        <rect class="box" x="14" y="10" width="115" height="62" rx="10"/>
+        <text class="lbl t-mid" x="71" y="32" style="font-size:12px">Default Gateway</text>
+        <text class="lbl-sm t-mid" x="71" y="54">باب الخروج</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.6s">
+        <text class="lbl-sm t-mid" x="200" y="104" style="fill:#0f766e">التلاتة مع بعض = انت عارف جهازك هيوصل لمين وإزاي</text>
+        <text class="mono-s t-mid" x="200" y="132">IP · MASK · GATEWAY</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الفيديو دقيقة و51 ثانية، وبينتهي بتحدي صغير في الآخر.</span></div>
+</section>
+<section class="slide" data-slide="2">
+  <p class="kicker">المصطلح الأول</p>
+  <h2>IP Address: عنوان جهازك على الشبكة</h2>
+  <p class="en">the device address</p>
+  <p class="lede">زي عنوان البيت بالظبط: من غيره محدش يعرف يوصلك. بالأرقام دي الأجهزة بتتعرف على بعض وتتكلم.</p>
+  <figure>
+    <svg viewBox="0 0 400 165" role="img" aria-label="IP Address كعنوان البيت">
+      <g class="a" style="animation-name:rise;animation-delay:.1s">
+        <rect class="box" x="235" y="10" width="150" height="66" rx="10"/>
+        <text class="lbl-ar t-mid" x="310" y="34">عنوان البيت</text>
+        <text class="lbl-sm t-mid" x="310" y="58">شارع + رقم عمارة + دور</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.28s">
+        <rect class="box-soft" x="15" y="10" width="150" height="66" rx="10"/>
+        <text class="lbl-ar t-mid" x="90" y="34">عنوان الجهاز</text>
+        <text class="mono t-mid" x="90" y="58">192.168.1.10</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.5s">
+        <line class="link-dash" x1="165" y1="43" x2="235" y2="43"/>
+        <text class="lbl-sm t-mid" x="200" y="106" style="fill:#0f766e">نفس الفكرة: رقم فريد يعرّف الجهاز وسط الأجهزة التانية</text>
+        <text class="mono-s t-mid" x="200" y="134">IPv4 = أربع خانات، كل واحدة من 0 لـ255</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="take"><span class="dot"></span><span>من غير IP، الجهاز التاني مش عارف يبعت الرسالة فين.</span></div>
+</section>
+<section class="slide" data-slide="3">
+  <p class="kicker">المصطلح التاني</p>
+  <h2>Subnet Mask: أنا وهو على نفس الشبكة؟</h2>
+  <p class="en">same network or different</p>
+  <p class="lede">الماسك بيقول للجهاز: الجزء ده من الـIP هو الشبكة، والجزء ده هو الجهاز نفسه. وعلى كده يقرر: اللي بتكلمه ده في نفس شبكتك ولا بره؟</p>
+  <figure>
+    <svg viewBox="0 0 400 175" role="img" aria-label="Subnet Mask بتفصل الشبكة عن الجهاز">
+      <g class="a" style="animation-name:rise;animation-delay:.1s">
+        <rect class="box" x="15" y="14" width="185" height="56" rx="9" fill="#e6f2f0" stroke="#9dcfc8"/>
+        <text class="lbl-sm t-mid" x="107" y="38">الجزء اللي بيقول «شبكة»</text>
+        <text class="mono t-mid" x="107" y="60">192.168.1</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.28s">
+        <rect class="box" x="205" y="14" width="180" height="56" rx="9"/>
+        <text class="lbl-sm t-mid" x="295" y="38">الجزء اللي بيقول «جهاز»</text>
+        <text class="mono t-mid" x="295" y="60">.10</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.5s">
+        <text class="lbl-sm t-mid" x="200" y="100" style="fill:#0f766e">255.255.255.0 يعني: أول تلات خانات شبكة، والرابعة للجهاز</text>
+        <text class="mono-s t-mid" x="200" y="128">mask → same subnet? → direct</text>
+        <text class="lbl-sm t-mid" x="200" y="154" style="fill:#6c7480">لو مش نفس الشبكة: لازم حد يوصّله — وهو الـGateway</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الماسك مش إعداد شكلي: هو اللي بيحدد الجهاز يبعت مباشر ولا يبعت للباب.</span></div>
+</section>
+<section class="slide" data-slide="4">
+  <p class="kicker">المصطلح التالت</p>
+  <h2>Default Gateway: الباب اللي بيطلّعك بره</h2>
+  <p class="en">the way out</p>
+  <p class="lede">لو اللي انت عايز توصله مش على شبكتك، الرسالة بتروح للجيت واي — وعادةً بيكون عنوان الراوتر.</p>
+  <figure>
+    <svg viewBox="0 0 400 175" role="img" aria-label="الجهاز بيخرج للشبكة التانية عن طريق الجيت واي">
+      <g class="a" style="animation-name:rise;animation-delay:.1s">
+        <rect class="box" x="255" y="12" width="130" height="56" rx="9"/>
+        <text class="lbl t-mid" x="320" y="36" style="font-size:13px">Router</text>
+        <text class="mono t-mid" x="320" y="58">192.168.1.1</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.28s">
+        <rect class="box-soft" x="15" y="12" width="130" height="56" rx="9"/>
+        <text class="lbl-ar t-mid" x="80" y="36">جهازك</text>
+        <text class="mono t-mid" x="80" y="58">192.168.1.10</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.5s">
+        <line class="link-teal" x1="145" y1="40" x2="255" y2="40"/>
+        <polygon points="255,40 246,35 246,45" fill="#9dcfc8"/>
+        <text class="lbl-sm t-mid" x="200" y="32" style="fill:#0f766e">باب الخروج</text>
+        <text class="lbl-sm t-mid" x="200" y="100" style="fill:#6c7480">جوّه شبكتك: كلام مباشر من غير باب</text>
+        <text class="lbl-sm t-mid" x="200" y="126" style="fill:#6c7480">بره شبكتك: كله بيروح للجيت واي</text>
+        <text class="mono-s t-mid" x="200" y="154">gateway = next hop out</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="take"><span class="dot"></span><span>لو الجيت واي غلط، عندك شبكة محلية شغالة ومفيش إنترنت — وده أشهر عطل.</span></div>
+</section>
+<section class="slide" data-slide="5">
+  <p class="kicker">مثال الفيديو</p>
+  <h2>الأرقام دي معناها إيه بالظبط</h2>
+  <p class="en">worked example</p>
+  <p class="lede">الفيديو بياخد جهاز عنوانه 192.168.1.10، ماسكه 255.255.255.0، وجيت واي 192.168.1.1 — ويقرا منهم التلاتة مع بعض.</p>
+  <figure class="frame">
+    <div class="shot">
+      <img src="shot-rm7-ip.jpg" alt="لقطة من الفيديو: كارت IP Address وعليه 192.168.1.10">
+      <svg class="ov" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="495" y="270" width="285" height="175" rx="12" fill="none" stroke="#e11d48" stroke-width="5" class="a" style="animation-name:fade;animation-delay:.3s"/>
+        <path d="M495 270 L450 225" stroke="#e11d48" stroke-width="5" fill="none" class="a" style="animation-name:fade;animation-delay:.45s"/>
+        <polygon points="447,222 465,229 455,241" fill="#e11d48" class="a" style="animation-name:fade;animation-delay:.45s"/>
+      </svg>
+    </div>
+    <figcaption>كارت <b>IP Address</b> زي ما ظهر في الفيديو. <a href="https://www.youtube.com/watch?v=aQL7Zdt9Gs0&amp;t=25" target="_blank" rel="noopener">شوف الجزء ده (0:25)</a></figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>نفس الشبكة (192.168.1.x) → كلام مباشر. أي حاجة بره → تروح للجيت واي 192.168.1.1.</span></div>
+</section>
+<section class="slide" data-slide="6">
+  <p class="kicker">تحدي الفيديو</p>
+  <h2>الاتنين دول يتواصلوا مع بعض؟</h2>
+  <p class="en">the challenge</p>
+  <p class="lede">جهاز عنوانه 192.168.1.10، وتاني عنوانه 192.168.1.20، والماسك عند الاتنين 255.255.255.0. يتواصلوا مباشر ولا لأ؟ وليه؟</p>
+  <figure>
+    <svg viewBox="0 0 400 165" role="img" aria-label="تحدي الفيديو: جهازين على نفس الشبكة">
+      <g class="a" style="animation-name:rise;animation-delay:.1s">
+        <rect class="box" x="215" y="10" width="170" height="58" rx="9"/>
+        <text class="lbl-ar t-mid" x="300" y="32">جهاز 2</text>
+        <text class="mono t-mid" x="300" y="54">192.168.1.20</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.25s">
+        <rect class="box" x="15" y="10" width="170" height="58" rx="9"/>
+        <text class="lbl-ar t-mid" x="100" y="32">جهاز 1</text>
+        <text class="mono t-mid" x="100" y="54">192.168.1.10</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.45s">
+        <line class="link-teal" x1="185" y1="39" x2="215" y2="39"/>
+        <text class="mono-s t-mid" x="200" y="94">255.255.255.0</text>
+        <text class="lbl-sm t-mid" x="200" y="122" style="fill:#0f766e">أول تلات خانات واحدة = نفس الشبكة</text>
+        <text class="lbl-sm t-mid" x="200" y="148" style="fill:#6c7480">فيتواصلوا مباشر من غير جيت واي</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الإجابة: أيوه — لأن أول تلات خانات واحدة (192.168.1) والماسك بيقول إن دي نفس الشبكة.</span></div>
+</section>
+<section class="slide" data-slide="7">
+  <p class="kicker">الخلاصة</p>
+  <h2>التلاتة مع بعض في سطر واحد</h2>
+  <p class="en">summary + what's next</p>
+  <p class="lede">IP: انت فين. Mask: مين معاك في نفس الشبكة. Gateway: منين تخرج لو مش معاك.</p>
+  <figure>
+    <svg viewBox="0 0 400 175" role="img" aria-label="ملخص التلات مصطلحات">
+      <g class="a" style="animation-name:rise;animation-delay:.1s">
+        <rect class="box" x="268" y="10" width="118" height="52" rx="9"/>
+        <text class="lbl t-mid" x="327" y="30" style="font-size:12px">IP</text>
+        <text class="lbl-sm t-mid" x="327" y="50">انت فين</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.24s">
+        <rect class="box" x="141" y="10" width="118" height="52" rx="9"/>
+        <text class="lbl t-mid" x="200" y="30" style="font-size:12px">Mask</text>
+        <text class="lbl-sm t-mid" x="200" y="50">مين جارك</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.38s">
+        <rect class="box" x="14" y="10" width="118" height="52" rx="9"/>
+        <text class="lbl t-mid" x="73" y="30" style="font-size:12px">Gateway</text>
+        <text class="lbl-sm t-mid" x="73" y="50">منين تخرج</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.55s">
+        <text class="lbl-sm t-mid" x="200" y="94" style="fill:#0f766e">الفيديو الجاي: الفرق بين Switch و Router و Access Point</text>
+        <text class="mono-s t-mid" x="200" y="122">ipconfig /all</text>
+        <text class="lbl-sm t-mid" x="200" y="150" style="fill:#6c7480">جرّبها على جهازك: تشوف التلاتة دول على طول</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="take"><span class="dot"></span><span>لو عرفت تقرا التلاتة دول من ipconfig، انت فهمت أساس أي مشكلة شبكة هتشوفها.</span></div>
+</section>
+<section class="slide" data-slide="8">
+  <p class="kicker">اختبر نفسك</p>
+  <h2>خمس أسئلة على الفيديو</h2>
+  <p class="en">check yourself</p>
+  <div class="quiz" id="quiz">
+    <div class="q" data-answer="1" data-why="الفيديو بيقول إن الـIP هو عنوان الجهاز على الشبكة، زي عنوان البيت بالظبط.">
+      <p class="q-text"><span class="q-num">1</span><span>الـ IP Address بيعمل إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">بيحدد سرعة النت</button>
+        <button class="opt" type="button">بيعطي الجهاز عنوان على الشبكة</button>
+        <button class="opt" type="button">بيوصّل الجهاز بالكهربا</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="الفيديو بيقول صريح: الماسك بيحدد الجزء اللي هو الشبكة والجزء اللي هو الجهاز، وعلى كده يعرف هل الطرف التاني معاه ولا لأ.">
+      <p class="q-text"><span class="q-num">2</span><span>الـ Subnet Mask بيفيد في إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">بيخفي عنوان الجهاز</button>
+        <button class="opt" type="button">بيزود سرعة التحميل</button>
+        <button class="opt" type="button">بيقول الجهاز التاني معاك في نفس الشبكة ولا لأ</button>
+      </div>
+    </div>
+    <div class="q" data-answer="0" data-why="الفيديو بيقول: الجيت واي هو العنوان اللي جهازك بيستخدمه عشان يخرج من الشبكة المحلية، وعادةً بيكون عنوان الراوتر.">
+      <p class="q-text"><span class="q-num">3</span><span>الـ Default Gateway بيكون عادةً عنوان مين؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">الراوتر</button>
+        <button class="opt" type="button">السيرفر بتاع الشركة</button>
+        <button class="opt" type="button">أول جهاز في الشبكة</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1" data-why="في مثال الفيديو: 192.168.1.10 مع ماسك 255.255.255.0 وجيت واي 192.168.1.1 — أول تلات خانات هي الشبكة.">
+      <p class="q-text"><span class="q-num">4</span><span>في مثال الفيديو، إيه الجزء اللي بيمثل الشبكة في 192.168.1.10 مع ماسك 255.255.255.0؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">الـ 10 لوحدها</button>
+        <button class="opt" type="button">الـ 192.168.1</button>
+        <button class="opt" type="button">الـ 168.1.10</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="نفس أول تلات خانات (192.168.1) ونفس الماسك، يعني نفس الشبكة، فالكلام بينهم مباشر ومش محتاج جيت واي.">
+      <p class="q-text"><span class="q-num">5</span><span>جهازين 192.168.1.10 و192.168.1.20 بماسك 255.255.255.0 — يتواصلوا مباشر؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">لأ، لازم راوتر في النص</button>
+        <button class="opt" type="button">لأ، لأن الأرقام الأخيرة مختلفة</button>
+        <button class="opt" type="button">أيوه، لأنهم في نفس الشبكة</button>
+      </div>
+    </div>
+    <p class="score" id="score" role="status">جاوبت 0 من 5، وصح 0.</p>
+    <button class="replay" type="button" id="reset">↻ جرّب من الأول</button>
+  </div>
+  <div class="take"><span class="dot"></span><span>المصدر: فيديو محمود عبدالوهاب، «مفاهيم الشبكات اللي لازم تعرفها في دقيقة (Roadmap 7)» (1:51). الملخص من النص الكامل للفيديو ووصفه.</span></div>
+  <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="../index.html">فهرس القناة</a>
+</section>
+</main>
+  <nav class="nav">
+    <button class="btn" id="prev" type="button">السابق</button>
+    <button class="btn primary" id="next" type="button">التالي</button>
+  </nav>
+</div>
+<script>
+(function(){
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  var count = document.getElementById('count');
+  var bar = document.getElementById('bar');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var TOTAL = document.querySelectorAll('.q').length;
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, k){
+      s.classList.toggle('active', k === i);
+      s.classList.remove('go');
+    });
+    var s = slides[i];
+    void s.offsetWidth;
+    s.classList.add('go');
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    window.scrollTo(0, 0);
+    try { if (history.replaceState) history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  function replay(){
+    var s = slides[i];
+    s.classList.remove('go');
+    void s.offsetWidth;
+    s.classList.add('go');
+  }
+  prev.addEventListener('click', function(){ show(i - 1); });
+  next.addEventListener('click', function(){ show(i + 1); });
+  [].slice.call(document.querySelectorAll('[data-replay]')).forEach(function(b){
+    b.addEventListener('click', replay);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft' || e.key === 'PageDown') { show(i + 1); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageUp') { show(i - 1); }
+    else if (e.key === ' ') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'r' || e.key === 'R') { replay(); }
+  });
+  var sx = 0, sy = 0;
+  document.addEventListener('touchstart', function(e){
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive: true});
+  document.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 55) { show(dx < 0 ? i + 1 : i - 1); }
+  }, {passive: true});
+
+  var answered = 0, correct = 0;
+  var score = document.getElementById('score');
+  [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+    var ans = parseInt(q.getAttribute('data-answer'), 10);
+    var why = q.getAttribute('data-why');
+    var opts = [].slice.call(q.querySelectorAll('.opt'));
+    var done = false;
+    opts.forEach(function(btn, k){
+      btn.addEventListener('click', function(){
+        if (done) return;
+        done = true;
+        opts.forEach(function(o, j){
+          o.disabled = true;
+          if (j === ans) o.classList.add('right');
+          if (j === k && k !== ans) o.classList.add('wrong');
+        });
+        var note = document.createElement('p');
+        note.className = 'why ' + (k === ans ? 'ok' : 'no');
+        note.textContent = (k === ans ? 'صح. ' : 'مش صح. ') + why;
+        q.appendChild(note);
+        answered++;
+        if (k === ans) correct++;
+        score.textContent = 'جاوبت ' + answered + ' من ' + TOTAL + '، وصح ' + correct + '.';
+      });
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    answered = 0; correct = 0;
+    score.textContent = 'جاوبت 0 من ' + TOTAL + '، وصح 0.';
+    [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+      [].slice.call(q.querySelectorAll('.opt')).forEach(function(o){
+        o.disabled = false; o.classList.remove('right', 'wrong');
+      });
+      var w = q.querySelector('.why');
+      if (w) w.parentNode.removeChild(w);
+    });
+    replay();
+  });
+
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  show(isFinite(start) && start > 0 ? start - 1 : 0);
+})();
+</script>
+<script>window.SERIES_ID='ch';</script>
+<script src="https://omar3337x.github.io/summaries/deck-extras.js" defer></script>
+</body>
+</html>
