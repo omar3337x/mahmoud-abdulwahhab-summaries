@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roadmap 4 · 5 مهارات قبل إنترفيو Help Desk · شرح مصوّر</title>
+<style>
+:root{
+  --ink:#14161a; --muted:#6c7480; --line:#e3e4e8; --soft:#f7f6f3; --card:#fff;
+  --teal:#0f766e; --teal-soft:#e6f2f0; --teal-line:#9dcfc8;
+  --indigo:#3b4cca; --indigo-soft:#eceefb;
+  --amber:#a85a06; --amber-soft:#fbf0e0; --amber-line:#e6cba0;
+  --red:#b3261e; --red-soft:#fbeae8;
+  --blue:#1d4ed8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#e9e7e2; color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+.app{max-width:760px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--card);display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:9px 16px 7px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.count{font-size:12.5px;color:var(--muted);direction:ltr;font-variant-numeric:tabular-nums}
+.track{height:3px;background:var(--line);border-radius:2px;margin-top:7px;overflow:hidden}
+.bar{height:100%;width:10%;background:var(--teal);border-radius:2px;transition:width .35s ease}
+main{flex:1;padding:16px 16px 132px}
+.slide{display:none}
+.slide.active{display:block}
+.kicker{font-size:12px;letter-spacing:.06em;color:var(--teal);font-weight:700;margin:0 0 2px}
+.kicker.n{color:var(--muted);font-weight:600;letter-spacing:0}
+h2{font-size:23px;line-height:1.4;margin:2px 0 2px;font-weight:800;letter-spacing:-.2px}
+.en{display:inline-block;direction:ltr;font-size:12.5px;color:var(--muted);letter-spacing:.05em;margin-bottom:8px}
+.lede{font-size:15.5px;margin:0 0 12px;color:#31363d}
+figure{margin:0 0 10px}
+svg{width:100%;height:auto;display:block;overflow:visible;max-width:540px;margin:0 auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.disc{font-size:12.5px;line-height:1.7;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 12px}
+.disc a{color:var(--teal);text-decoration:underline;font-weight:600}
+.take{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;margin:12px 0 0}
+.take b{font-weight:700}
+.dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-top:9px}
+.add{display:inline-block;font-size:10.5px;line-height:1;padding:3px 6px;border-radius:6px;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line);vertical-align:middle;margin-inline-start:5px;font-weight:700;letter-spacing:.02em}
+details.gloss{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+details.gloss summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px;list-style:none}
+details.gloss summary::-webkit-details-marker{display:none}
+details.gloss summary::before{content:"＋ ";font-weight:700}
+details.gloss[open] summary::before{content:"− "}
+details.gloss dl{margin:8px 0 0}
+details.gloss dt{font-weight:700;margin-top:8px;direction:ltr;text-align:right}
+details.gloss dd{margin:1px 0 0;color:#3a4048}
+.replay{margin-top:10px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.replay:active{background:var(--soft)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid var(--line);z-index:30}
+.btn{flex:1;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px 10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:disabled{opacity:.3;cursor:default}
+.slide .a{animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.75,.3,1);animation-fill-mode:both;animation-play-state:paused;transform-box:view-box}
+.slide.go .a{animation-play-state:running}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{opacity:0;transform:scale(.82)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:var(--len,60)}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes flash{0%{opacity:0}35%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .slide .a{animation-duration:.001s!important;animation-delay:0s!important}
+}
+.box{fill:#fff;stroke:#c9ccd2;stroke-width:1.6}
+.box-soft{fill:var(--soft);stroke:#d5d7db;stroke-width:1.4}
+.chip{fill:#fff;stroke:var(--teal);stroke-width:1.6}
+.link{stroke:#c6c9cf;stroke-width:2;fill:none}
+.link-teal{stroke:var(--teal-line);stroke-width:2;fill:none}
+.link-dash{stroke:#c6c9cf;stroke-width:2;fill:none;stroke-dasharray:5 5}
+.t-mid{text-anchor:middle;dominant-baseline:middle}
+.t-end{text-anchor:end;dominant-baseline:middle}
+.t-rs{text-anchor:start;dominant-baseline:middle}
+.lbl{font-size:15px;font-weight:700;fill:var(--ink)}
+.lbl-sm{font-size:12px;fill:var(--muted)}
+.lbl-ar{font-size:13px;fill:var(--ink);font-weight:600}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;fill:var(--ink);direction:ltr}
+.mono-s{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:10.5px;fill:var(--muted);direction:ltr}
+.tag{font-size:11.5px;font-weight:700;fill:var(--teal)}
+.quiz .q{border-top:1px solid var(--line);padding:16px 0 4px}
+.quiz .q:first-of-type{border-top:0;padding-top:4px}
+.q-text{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;font-weight:700;margin:0 0 10px;line-height:1.5}
+.q-num{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;margin-top:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:right;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;font:inherit;font-size:14.5px;line-height:1.45;color:var(--ink);cursor:pointer}
+.opt:active{background:var(--soft)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#0f766e;background:#e6f2f0;color:#0b5f59;font-weight:700}
+.opt.wrong{border-color:#b3261e;background:#fbeae8;color:#8f1d17}
+.why{font-size:13.5px;margin:9px 0 0;padding:9px 11px;border-radius:10px;background:var(--soft);color:#3a4048;line-height:1.6}
+.why.ok{background:#e6f2f0;color:#0b5f59}
+.why.no{background:#fbeae8;color:#8f1d17}
+.score{font-size:14px;color:#3a4048;margin:18px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--soft);font-weight:700}
+.back{display:inline-block;font-size:13px;color:var(--teal);text-decoration:none;margin-top:10px}
+.frame{margin:14px 0 12px}
+.frame .shot{position:relative;max-width:300px;margin:0 auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;line-height:0}
+.frame img{display:block;width:100%;height:auto}
+.frame svg.ov{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;overflow:visible}
+.frame figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.65;text-align:center}
+.frame figcaption a{color:var(--teal)}
+
+.homefab{position:fixed;bottom:78px;left:12px;z-index:60;background:#14161a;color:#fff;text-decoration:none;border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;gap:6px}
+.homefab:active{opacity:.85}
+.seriesnav{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;flex-wrap:wrap}
+.seriesnav a{color:#0f766e;text-decoration:none;font-weight:700}
+.seriesnav a:hover{text-decoration:underline}
+.seriesnav .sn-sep{color:#c7ccd3}
+.seriesnav .sn-cur{color:#6c7480}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Roadmap 4 · 5 مهارات قبل إنترفيو Help Desk · شرح مصوّر">
+<meta property="og:description" content="الفيديو بيقول الجملة دي في أول ثانية: لو عايز تشتغل Help Desk، متبدأش بحفظ أسئلة الإنترفيو. ابدأ بخمس مهارات.">
+<meta property="og:url" content="https://omar3337x.github.io/mahmoud-abdulwahhab-summaries/summaries/04-roadmap-4.html">
+<meta property="og:image" content="https://omar3337x.github.io/mahmoud-abdulwahhab-summaries/summaries/shot-rm4-skills.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://omar3337x.github.io/summaries/deck-extras.css?v=8">
+</head>
+<body>
+<a class="homefab" href="https://omar3337x.github.io/summaries/">⌂ الرئيسية</a>
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <span class="brand">IT Career Roadmap · 4 · شرح مصوّر من فيديو محمود عبدالوهاب</span>
+      <span class="count" id="count">1 / 7</span>
+    </div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <div class="seriesnav"><a href="03-roadmap-3.html">‹ حلقة 3</a><span class="sn-sep">·</span><span class="sn-cur">حلقة 4</span><span class="sn-sep">·</span><a href="05-roadmap-5.html">حلقة 5 ›</a></div>
+  </header>
+  <main id="main">
+<section class="slide" data-slide="1">
+  <p class="kicker n">Roadmap 4 · المهارات</p>
+  <h2>اتعلم 5 مهارات قبل ما تحفظ أسئلة الإنترفيو</h2>
+  <p class="en">skills before interview answers</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=dClaipf5Yhc" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/@mahmoudabdulwahhab" target="_blank" rel="noopener">قناة محمود عبدالوهاب</a></p>
+  <p class="lede">الفيديو بيقول الجملة دي في أول ثانية: لو عايز تشتغل Help Desk، متبدأش بحفظ أسئلة الإنترفيو. ابدأ بخمس مهارات.</p>
+  <div class="take"><span class="dot"></span><span>الأسئلة بتتقاس على المهارة، مش العكس. اللي بيحفظ الأول بيعدّي الإنترفيو وبيقع في أول تذكرة.</span></div>
+</section>
+<section class="slide" data-slide="2">
+  <p class="kicker">ليه الأول</p>
+  <h2>ليه المهارات قبل الأسئلة؟</h2>
+  <p class="en">why before what</p>
+  <p class="lede">حفظ الأسئلة زي طالب بيحفظ إجابات امتحان السنة اللي فاتت: لو السؤال جه بصيغة تانية، مش هيعرف يجاوب. المهارة بتخليك تجاوب أي صيغة.</p>
+  <figure>
+    <svg viewBox="0 0 400 190" role="img" aria-label="مقارنة: حفظ أسئلة مقابل مهارة">
+      <g class="a" style="animation-name:rise;animation-delay:.12s">
+        <rect x="205" y="14" width="180" height="70" rx="10" fill="#fbeae8" stroke="#e7b4ae" stroke-width="1.5"/>
+        <text class="lbl-ar t-mid" x="295" y="40">حفظ أسئلة</text>
+        <text class="lbl-sm t-mid" x="295" y="62" style="fill:#8f1d17">سؤال بصيغة جديدة = وقفة</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.3s">
+        <rect x="15" y="14" width="180" height="70" rx="10" fill="#e6f2f0" stroke="#9dcfc8" stroke-width="1.5"/>
+        <text class="lbl-ar t-mid" x="105" y="40">مهارة حقيقية</text>
+        <text class="lbl-sm t-mid" x="105" y="62" style="fill:#0f766e">أي صيغة، نفس الإجابة</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.5s">
+        <text class="lbl-sm t-mid" x="200" y="118" style="fill:#0f766e">الفيديو مش بيقول الأسئلة وحشة</text>
+        <text class="lbl-sm t-mid" x="200" y="142">بيقول: متبدأش بيها</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="take"><span class="dot"></span><span>زي سواق بيحفظ طريق واحد: أول تحويلة مقفولة، يتوه. اللي فاهم الطريق بيلف وبيوصل.</span></div>
+</section>
+<section class="slide" data-slide="3">
+  <p class="kicker">مهارة 1 و2</p>
+  <h2>ويندوز من جوه، وهاردوير من برة</h2>
+  <p class="en">windows troubleshooting + hardware &amp; software</p>
+  <p class="lede">المهارة الأولى: تتقن مشاكل ويندوز، تركيب البرامج، إدارة الدرايفرز، وتعرف سبب البطء ومشاكل الإقلاع. التانية: تفهم مكونات الجهاز والفرق بين RAM وSSD وHDD.</p>
+  <figure>
+    <svg viewBox="0 0 400 210" role="img" aria-label="مهارة ويندوز ومهارة الهاردوير">
+      <g class="a" style="animation-name:rise;animation-delay:.1s">
+        <rect class="box" x="205" y="10" width="180" height="84" rx="10"/>
+        <text class="lbl-ar t-mid" x="295" y="34">ويندوز</text>
+        <text class="lbl-sm t-mid" x="295" y="56">تركيب برامج · درايفرز</text>
+        <text class="lbl-sm t-mid" x="295" y="76">بطء · مشاكل إقلاع</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.28s">
+        <rect class="box" x="15" y="10" width="180" height="84" rx="10"/>
+        <text class="lbl-ar t-mid" x="105" y="34">هاردوير وسوفتوير</text>
+        <text class="lbl-sm t-mid" x="105" y="56">مكونات الجهاز</text>
+        <text class="lbl-sm t-mid" x="105" y="76">تشخيص المشكلة منين</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.46s">
+        <rect x="15" y="106" width="370" height="88" rx="10" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="200" y="132">RAM · SSD · HDD — الفرق بينهم مش تفصيلة</text>
+        <text class="lbl-sm t-mid" x="200" y="156" style="fill:#0f766e">RAM شغل مؤقت · SSD وHDD تخزين</text>
+        <text class="lbl-sm t-mid" x="200" y="178" style="fill:#0f766e">لو مش فاهم الفرق، مش هتعرف تشخّص البطء</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="take"><span class="dot"></span><span>البطء ممكن يكون رام قليلة أو قرص قديم: نفس الشكوى، سببين مختلفين.</span></div>
+</section>
+<section class="slide" data-slide="4">
+  <p class="kicker">مهارة 3</p>
+  <h2>أساسيات الشبكة: أربع كلمات وتلات أوامر</h2>
+  <p class="en">networking basics</p>
+  <p class="lede">الفيديو بيسمّي الأربع كلمات بالاسم: IP وDNS وDHCP وGateway، وتلات أوامر بتشخّص بيهم: ping وipconfig وnslookup.</p>
+  <figure class="frame">
+    <div class="shot">
+      <img src="shot-rm4-skills.jpg" alt="فريم من الفيديو: مهارة الشبكة" width="352" height="624" loading="lazy">
+      <svg class="ov" viewBox="0 0 352 624" preserveAspectRatio="none" aria-hidden="true">
+        <defs><marker id="a4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#ff2d2d"/></marker></defs>
+        <rect x="54" y="224" width="246" height="76" rx="6" fill="rgba(255,45,45,.10)" stroke="#ff2d2d" stroke-width="3"/>
+        <path d="M346 262 L312 262" stroke="#ff2d2d" stroke-width="4" fill="none" marker-end="url(#a4)"/>
+      </svg>
+    </div>
+    <figcaption>فريم حقيقي من <a href="https://www.youtube.com/watch?v=dClaipf5Yhc&amp;t=31s" target="_blank" rel="noopener">الفيديو</a> عند <b>0:31</b>: مهارة الشبكة، وأول حاجة فيها فهم الـGateway والـIP.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الـDHCP بيدّي العنوان، والـDNS بيترجم الاسم، والـGateway بيوصّلك لبرة الشبكة. تلات شغلانات مختلفة.</span></div>
+</section>
+<section class="slide" data-slide="5">
+  <p class="kicker">مهارة 4</p>
+  <h2>Active Directory: حسابات الموظفين</h2>
+  <p class="en">active directory basics</p>
+  <p class="lede">تفهم الشركة بتدير حسابات الموظفين إزاي: تعمل يوزر، تحطه في جروب، تعمل إعادة تعيين لكلمة السر، وتفهم الصلاحيات.</p>
+  <figure>
+    <svg viewBox="0 0 400 200" role="img" aria-label="أربع خطوات في Active Directory">
+      <g class="a" style="animation-name:pop;animation-delay:.1s">
+        <rect x="285" y="12" width="100" height="54" rx="10" fill="#eceefb" stroke="#b9bef0" stroke-width="1.5"/>
+        <text class="lbl-ar t-mid" x="335" y="44" style="font-size:13px">تعمل يوزر</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.25s">
+        <rect x="175" y="12" width="100" height="54" rx="10" fill="#eceefb" stroke="#b9bef0" stroke-width="1.5"/>
+        <text class="lbl-ar t-mid" x="225" y="44" style="font-size:13px">تحطه في جروب</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.4s">
+        <rect x="65" y="12" width="100" height="54" rx="10" fill="#eceefb" stroke="#b9bef0" stroke-width="1.5"/>
+        <text class="lbl-ar t-mid" x="115" y="44" style="font-size:13px">تغيّر الباسوورد</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.55s">
+        <rect x="15" y="82" width="370" height="46" rx="10" fill="#e6f2f0" stroke="#0f766e" stroke-width="1.6"/>
+        <text class="lbl-ar t-mid" x="200" y="110" style="font-size:13.5px">وتفهم الصلاحيات: مين يشوف إيه</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.7s">
+        <text class="lbl-sm t-mid" x="200" y="158" style="fill:#0f766e">ده اللي بيخليك تحل مشكلة «مش قادر يدخل» بسرعة</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="take"><span class="dot"></span><span>مشكلة الحساب اللي في الفيديو الأول (Roadmap 3) بتتحل من هنا.</span></div>
+</section>
+<section class="slide" data-slide="6">
+  <p class="kicker">مهارة 5</p>
+  <h2>التواصل والتشخيص: تسأل قبل ما تصلّح</h2>
+  <p class="en">communication &amp; troubleshooting</p>
+  <p class="lede">الفيديو بيقول إن ناس كتير بتنساها. تسمع مشكلة الموظف، تسأل السؤال الصح، وتحدد السبب الحقيقي قبل ما تجرب حلول عشوائية.</p>
+  <figure>
+    <svg viewBox="0 0 400 190" role="img" aria-label="الترتيب الصح: اسمع، اسأل، حدد السبب، بعدها صلّح">
+      <g class="a" style="animation-name:rise;animation-delay:.1s">
+        <rect class="box" x="285" y="12" width="100" height="46" rx="9"/>
+        <text class="lbl-ar t-mid" x="335" y="41" style="font-size:13px">تسمع</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.24s">
+        <rect class="box" x="175" y="12" width="100" height="46" rx="9"/>
+        <text class="lbl-ar t-mid" x="225" y="41" style="font-size:13px">تسأل</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.38s">
+        <rect class="box" x="65" y="12" width="100" height="46" rx="9"/>
+        <text class="lbl-ar t-mid" x="115" y="41" style="font-size:13px">تحدد السبب</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.52s">
+        <rect x="15" y="70" width="180" height="46" rx="9" fill="#e6f2f0" stroke="#0f766e" stroke-width="1.6"/>
+        <text class="lbl-ar t-mid" x="105" y="99" style="font-size:13px">بعد كده تصلّح</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.68s">
+        <rect x="205" y="70" width="180" height="46" rx="9" fill="#fbeae8" stroke="#e7b4ae" stroke-width="1.5"/>
+        <text class="lbl-ar t-mid" x="295" y="99" style="font-size:12.5px">وتجرب حلول عشوائية؟ لأ</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.82s">
+        <text class="lbl-sm t-mid" x="200" y="146" style="fill:#0f766e">زي دكتور بيكتب دوا قبل ما يسأل: ممكن يخفي الأعراض ويطوّل المرض</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="take"><span class="dot"></span><span>السؤال الصح بيوفر عليك نص ساعة تجريب، وبيخلي الموظف يحترم شغلك.</span></div>
+</section>
+<section class="slide" data-slide="7">
+  <p class="kicker">اختبر نفسك</p>
+  <h2>5 أسئلة على اللي شفته</h2>
+  <p class="en">self-check</p>
+  <p class="lede">كل سؤال ليه إجابة واحدة صح. أول ما تختار، هتعرف صح ولا غلط وليه.</p>
+  <div class="quiz" id="quiz">
+    <div class="q" data-answer="1" data-why="أول جملة في الفيديو: متبدأش بحفظ أسئلة الإنترفيو، اتعلم الخمس مهارات الأول.">
+      <p class="q-text"><span class="q-num">1</span><span>الفيديو بيقول تبدأ بإيه قبل أسئلة الإنترفيو؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">حفظ أشهر 50 سؤال</button>
+        <button class="opt" type="button">الخمس مهارات الأساسية</button>
+        <button class="opt" type="button">شهادة A+</button>
+      </div>
+    </div>
+    <div class="q" data-answer="0" data-why="الفيديو حطّه في مهارة الهاردوير والسوفتوير، ومعاه تشخيص مشاكل الهاردوير والسوفتوير.">
+      <p class="q-text"><span class="q-num">2</span><span>الفرق بين RAM وSSD وHDD جه في أنهي مهارة؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">مهارة الهاردوير والسوفتوير</button>
+        <button class="opt" type="button">مهارة الشبكة</button>
+        <button class="opt" type="button">مهارة التواصل</button>
+      </div>
+    </div>
+    <div class="q" data-answer="0" data-why="دي التلاتة اللي اتقالت بالاسم في مهارة الشبكة.">
+      <p class="q-text"><span class="q-num">3</span><span>الأوامر اللي الفيديو بيذكرها لتشخيص الشبكة إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">ping و ipconfig و nslookup</button>
+        <button class="opt" type="button">dir و cd و copy</button>
+        <button class="opt" type="button">chkdsk و sfc و dism</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1" data-why="المهارة الرابعة كلها عن حسابات الموظفين: يوزر، جروب، باسوورد، صلاحيات.">
+      <p class="q-text"><span class="q-num">4</span><span>الـActive Directory بيدير إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">أجهزة الراوتر والسويتش</button>
+        <button class="opt" type="button">حسابات الموظفين والجروبات والصلاحيات</button>
+        <button class="opt" type="button">نسخ الويندوز</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1" data-why="الفيديو بيقول: تسمع المشكلة، تسأل صح، وتحدد السبب الحقيقي قبل ما تجرب حلول عشوائية.">
+      <p class="q-text"><span class="q-num">5</span><span>مهارة التواصل معناها إيه بالظبط؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">تتكلم كتير وتبان واثق</button>
+        <button class="opt" type="button">تسمع وتاسأل السؤال الصح وتحدد السبب قبل الحل</button>
+        <button class="opt" type="button">تبعت تذكرة للمدير</button>
+      </div>
+    </div>
+    <p class="score" id="score" role="status">جاوبت 0 من 5، وصح 0.</p>
+    <button class="replay" type="button" id="reset">↻ جرّب من الأول</button>
+  </div>
+  <div class="take"><span class="dot"></span><span>المصدر: فيديو محمود عبدالوهاب، «اتعلم الـ5 مهارات دول قبل ما تحفظ أسئلة إنترفيو Help Desk (Roadmap 4)» (1:23). الملخص من النص الكامل للفيديو.</span></div>
+  <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="../index.html">← كل ملخصات القناة</a>
+</section>
+</main>
+  <nav class="nav">
+    <button class="btn" id="prev" type="button">السابق</button>
+    <button class="btn primary" id="next" type="button">التالي</button>
+  </nav>
+</div>
+<script>
+(function(){
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  var count = document.getElementById('count');
+  var bar = document.getElementById('bar');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var TOTAL = document.querySelectorAll('.q').length;
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, k){
+      s.classList.toggle('active', k === i);
+      s.classList.remove('go');
+    });
+    var s = slides[i];
+    void s.offsetWidth;
+    s.classList.add('go');
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    window.scrollTo(0, 0);
+    try { if (history.replaceState) history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  function replay(){
+    var s = slides[i];
+    s.classList.remove('go');
+    void s.offsetWidth;
+    s.classList.add('go');
+  }
+  prev.addEventListener('click', function(){ show(i - 1); });
+  next.addEventListener('click', function(){ show(i + 1); });
+  [].slice.call(document.querySelectorAll('[data-replay]')).forEach(function(b){
+    b.addEventListener('click', replay);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft' || e.key === 'PageDown') { show(i + 1); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageUp') { show(i - 1); }
+    else if (e.key === ' ') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'r' || e.key === 'R') { replay(); }
+  });
+  var sx = 0, sy = 0;
+  document.addEventListener('touchstart', function(e){
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive: true});
+  document.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 55) { show(dx < 0 ? i + 1 : i - 1); }
+  }, {passive: true});
+
+  var answered = 0, correct = 0;
+  var score = document.getElementById('score');
+  [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+    var ans = parseInt(q.getAttribute('data-answer'), 10);
+    var why = q.getAttribute('data-why');
+    var opts = [].slice.call(q.querySelectorAll('.opt'));
+    var done = false;
+    opts.forEach(function(btn, k){
+      btn.addEventListener('click', function(){
+        if (done) return;
+        done = true;
+        opts.forEach(function(o, j){
+          o.disabled = true;
+          if (j === ans) o.classList.add('right');
+          if (j === k && k !== ans) o.classList.add('wrong');
+        });
+        var note = document.createElement('p');
+        note.className = 'why ' + (k === ans ? 'ok' : 'no');
+        note.textContent = (k === ans ? 'صح. ' : 'مش صح. ') + why;
+        q.appendChild(note);
+        answered++;
+        if (k === ans) correct++;
+        score.textContent = 'جاوبت ' + answered + ' من ' + TOTAL + '، وصح ' + correct + '.';
+      });
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    answered = 0; correct = 0;
+    score.textContent = 'جاوبت 0 من ' + TOTAL + '، وصح 0.';
+    [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+      [].slice.call(q.querySelectorAll('.opt')).forEach(function(o){
+        o.disabled = false; o.classList.remove('right', 'wrong');
+      });
+      var w = q.querySelector('.why');
+      if (w) w.parentNode.removeChild(w);
+    });
+    replay();
+  });
+
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  show(isFinite(start) && start > 0 ? start - 1 : 0);
+})();
+</script>
+<script>window.SERIES_ID='ch';</script>
+<script src="https://omar3337x.github.io/summaries/deck-extras.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ep2 · قطع الكمبيوتر من الصفر · شرح مصوّر</title>
+<style>
+:root{
+  --ink:#14161a; --muted:#6c7480; --line:#e3e4e8; --soft:#f7f6f3; --card:#fff;
+  --teal:#0f766e; --teal-soft:#e6f2f0; --teal-line:#9dcfc8;
+  --indigo:#3b4cca; --indigo-soft:#eceefb;
+  --amber:#a85a06; --amber-soft:#fbf0e0; --amber-line:#e6cba0;
+  --red:#b3261e; --red-soft:#fbeae8;
+  --blue:#1d4ed8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#e9e7e2; color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+.app{max-width:760px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--card);display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:9px 16px 7px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.count{font-size:12.5px;color:var(--muted);direction:ltr;font-variant-numeric:tabular-nums}
+.track{height:3px;background:var(--line);border-radius:2px;margin-top:7px;overflow:hidden}
+.bar{height:100%;width:10%;background:var(--teal);border-radius:2px;transition:width .35s ease}
+main{flex:1;padding:16px 16px 132px}
+.slide{display:none}
+.slide.active{display:block}
+.kicker{font-size:12px;letter-spacing:.06em;color:var(--teal);font-weight:700;margin:0 0 2px}
+.kicker.n{color:var(--muted);font-weight:600;letter-spacing:0}
+h2{font-size:23px;line-height:1.4;margin:2px 0 2px;font-weight:800;letter-spacing:-.2px}
+.en{display:inline-block;direction:ltr;font-size:12.5px;color:var(--muted);letter-spacing:.05em;margin-bottom:8px}
+.lede{font-size:15.5px;margin:0 0 12px;color:#31363d}
+figure{margin:0 0 10px}
+svg{width:100%;height:auto;display:block;overflow:visible;max-width:540px;margin:0 auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.disc{font-size:12.5px;line-height:1.7;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 12px}
+.disc a{color:var(--teal);text-decoration:underline;font-weight:600}
+.take{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;margin:12px 0 0}
+.take b{font-weight:700}
+.dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-top:9px}
+.add{display:inline-block;font-size:10.5px;line-height:1;padding:3px 6px;border-radius:6px;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line);vertical-align:middle;margin-inline-start:5px;font-weight:700;letter-spacing:.02em}
+details.gloss{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+details.gloss summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px;list-style:none}
+details.gloss summary::-webkit-details-marker{display:none}
+details.gloss summary::before{content:"＋ ";font-weight:700}
+details.gloss[open] summary::before{content:"− "}
+details.gloss dl{margin:8px 0 0}
+details.gloss dt{font-weight:700;margin-top:8px;direction:ltr;text-align:right}
+details.gloss dd{margin:1px 0 0;color:#3a4048}
+.replay{margin-top:10px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.replay:active{background:var(--soft)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid var(--line);z-index:30}
+.btn{flex:1;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px 10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:disabled{opacity:.3;cursor:default}
+.slide .a{animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.75,.3,1);animation-fill-mode:both;animation-play-state:paused;transform-box:view-box}
+.slide.go .a{animation-play-state:running}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{opacity:0;transform:scale(.82)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:var(--len,60)}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes flash{0%{opacity:0}35%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .slide .a{animation-duration:.001s!important;animation-delay:0s!important}
+}
+.box{fill:#fff;stroke:#c9ccd2;stroke-width:1.6}
+.box-soft{fill:var(--soft);stroke:#d5d7db;stroke-width:1.4}
+.chip{fill:#fff;stroke:var(--teal);stroke-width:1.6}
+.link{stroke:#c6c9cf;stroke-width:2;fill:none}
+.link-teal{stroke:var(--teal-line);stroke-width:2;fill:none}
+.link-dash{stroke:#c6c9cf;stroke-width:2;fill:none;stroke-dasharray:5 5}
+.t-mid{text-anchor:middle;dominant-baseline:middle}
+.t-end{text-anchor:end;dominant-baseline:middle}
+.t-rs{text-anchor:start;dominant-baseline:middle}
+.lbl{font-size:15px;font-weight:700;fill:var(--ink)}
+.lbl-sm{font-size:12px;fill:var(--muted)}
+.lbl-ar{font-size:13px;fill:var(--ink);font-weight:600}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;fill:var(--ink);direction:ltr}
+.mono-s{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:10.5px;fill:var(--muted);direction:ltr}
+.tag{font-size:11.5px;font-weight:700;fill:var(--teal)}
+.quiz .q{border-top:1px solid var(--line);padding:16px 0 4px}
+.quiz .q:first-of-type{border-top:0;padding-top:4px}
+.q-text{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;font-weight:700;margin:0 0 10px;line-height:1.5}
+.q-num{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;margin-top:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:right;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;font:inherit;font-size:14.5px;line-height:1.45;color:var(--ink);cursor:pointer}
+.opt:active{background:var(--soft)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#0f766e;background:#e6f2f0;color:#0b5f59;font-weight:700}
+.opt.wrong{border-color:#b3261e;background:#fbeae8;color:#8f1d17}
+.why{font-size:13.5px;margin:9px 0 0;padding:9px 11px;border-radius:10px;background:var(--soft);color:#3a4048;line-height:1.6}
+.why.ok{background:#e6f2f0;color:#0b5f59}
+.why.no{background:#fbeae8;color:#8f1d17}
+.score{font-size:14px;color:#3a4048;margin:18px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--soft);font-weight:700}
+.back{display:inline-block;font-size:13px;color:var(--teal);text-decoration:none;margin-top:10px}
+.frame{margin:14px 0 12px}
+.frame .shot{position:relative;max-width:300px;margin:0 auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;line-height:0}
+.frame img{display:block;width:100%;height:auto}
+.frame svg.ov{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;overflow:visible}
+.frame figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.65;text-align:center}
+.frame figcaption a{color:var(--teal)}
+
+.homefab{position:fixed;bottom:78px;left:12px;z-index:60;background:#14161a;color:#fff;text-decoration:none;border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;gap:6px}
+.homefab:active{opacity:.85}
+.seriesnav{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;flex-wrap:wrap}
+.seriesnav a{color:#0f766e;text-decoration:none;font-weight:700}
+.seriesnav a:hover{text-decoration:underline}
+.seriesnav .sn-sep{color:#c7ccd3}
+.seriesnav .sn-cur{color:#6c7480}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ep2 · قطع الكمبيوتر من الصفر · شرح مصوّر">
+<meta property="og:description" content="CPU وRAM والتخزين والـGPU والـPSU والتبريد والشبكة: وظيفة كل قطعة، وإيه اللي بيحصل لما تدوس زرار التشغيل.">
+<meta property="og:url" content="https://omar3337x.github.io/mahmoud-abdulwahhab-summaries/summaries/09-ep2.html">
+<meta property="og:image" content="https://omar3337x.github.io/mahmoud-abdulwahhab-summaries/summaries/shot-ep2-parts.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://omar3337x.github.io/summaries/deck-extras.css?v=8">
+</head>
+<body>
+<a class="homefab" href="https://omar3337x.github.io/summaries/">⌂ الرئيسية</a>
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <span class="brand">IT Career Course · Ep2 · شرح مصوّر من فيديو محمود عبدالوهاب</span>
+      <span class="count" id="count">1 / 9</span>
+    </div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <div class="seriesnav"><a href="08-ep1.html">‹ حلقة 8</a><span class="sn-sep">·</span><span class="sn-cur">حلقة 9</span><span class="sn-sep">·</span><a href="10-ep3.html">حلقة 10 ›</a></div>
+  </header>
+  <main id="main">
+<section class="slide" data-slide="1">
+  <p class="kicker n">Ep2 · الهاردوير</p>
+  <h2>ثلاث شكاوى في نفس الصباح</h2>
+  <p class="en">three calls, one topic</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=4IN6gVNHJsY" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/@mahmoudabdulwahhab" target="_blank" rel="noopener">قناة محمود عبدالوهاب</a></p>
+  <p class="lede">موظف بيقول الجهاز بطيء، وتاني بيقول مش بيفتح خالص، وتالت شاشته بتقول No Signal. الفيديو بيبدأ من هنا: عشان تحل أي واحدة فيهم، لازم تعرف الجهاز مكوّن من إيه وكل قطعة مسؤولة عن إيه.</p>
+  <figure>
+    <svg viewBox="0 0 400 180" role="img" aria-label="ثلاث شكاوى شائعة">
+      <g class="a" style="animation-name:rise;animation-delay:.1s">
+        <rect class="box" x="268" y="8" width="118" height="54" rx="9"/>
+        <text class="lbl-ar t-mid" x="327" y="30">بطيء</text>
+        <text class="lbl-sm t-mid" x="327" y="50">ممكن RAM أو HDD</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.24s">
+        <rect class="box" x="141" y="8" width="118" height="54" rx="9"/>
+        <text class="lbl-ar t-mid" x="200" y="30">مش بيفتح</text>
+        <text class="lbl-sm t-mid" x="200" y="50">ممكن PSU</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.38s">
+        <rect class="box" x="14" y="8" width="118" height="54" rx="9"/>
+        <text class="lbl-ar t-mid" x="73" y="30">No Signal</text>
+        <text class="lbl-sm t-mid" x="73" y="50">ممكن GPU/كابل</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.56s">
+        <text class="lbl-sm t-mid" x="200" y="100" style="fill:#0f766e">نفس الشكوى ليها أكتر من قطعة مسؤولة — والفرق إنك تعرف تبدأ منين</text>
+        <text class="mono-s t-mid" x="200" y="132">hardware vs software</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="take"><span class="dot"></span><span>قبل أي تشخيص: اعرف القطع. ده موضوع المحاضرة كلها.</span></div>
+</section>
+<section class="slide" data-slide="2">
+  <p class="kicker">أول تفريق</p>
+  <h2>هاردوير وسوفتوير</h2>
+  <p class="en">hardware vs software</p>
+  <p class="lede">الهاردوير: كل قطعة مادية نقدر نشوفها ونلمسها في الكمبيوتر — المعالج، الرام، الهارد، الشاشة، الكيبورد. السوفتوير: البرامج وأنظمة التشغيل اللي بتشتغل على الجهاز.</p>
+  <figure>
+    <svg viewBox="0 0 400 160" role="img" aria-label="فرق الهاردوير والسوفتوير">
+      <g class="a" style="animation-name:rise;animation-delay:.1s">
+        <rect class="box" x="205" y="10" width="180" height="60" rx="9" fill="#e6f2f0" stroke="#9dcfc8"/>
+        <text class="lbl t-mid" x="295" y="34" style="font-size:13px">Hardware</text>
+        <text class="lbl-sm t-mid" x="295" y="56">بتلمسها: CPU · RAM · HDD</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.28s">
+        <rect class="box" x="15" y="10" width="180" height="60" rx="9"/>
+        <text class="lbl t-mid" x="105" y="34" style="font-size:13px">Software</text>
+        <text class="lbl-sm t-mid" x="105" y="56">برامج ونظام تشغيل</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.5s">
+        <text class="lbl-sm t-mid" x="200" y="104" style="fill:#0f766e">القطع هي «إيه» الجهاز، والبرامج هي اللي بتخلي القطع تعمل المطلوب</text>
+        <text class="mono-s t-mid" x="200" y="132">components vs programs</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الجهاز بطيء ممكن يكون هاردوير (رام قليلة) أو سوفتوير (برامج بتاكل المعالج) — التشخيص هو اللي بيقول.</span></div>
+</section>
+<section class="slide" data-slide="3">
+  <p class="kicker">خارطة القطع</p>
+  <h2>الخمس قطع الأساسية</h2>
+  <p class="en">the five core parts</p>
+  <p class="lede">الفيديو بيمشي على خمس قطع أساسية جوّه الجهاز، وبعدهم قطع مساعدة (باور، تبريد، كارت شبكة) وأجهزة خارجية.</p>
+  <figure class="frame">
+    <div class="shot">
+      <img src="shot-ep2-parts.jpg" alt="لقطة من الفيديو: خارطة قطع الكمبيوتر حوالين Hardware">
+      <svg class="ov" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="560" y="315" width="170" height="95" rx="12" fill="none" stroke="#e11d48" stroke-width="5" class="a" style="animation-name:fade;animation-delay:.3s"/>
+        <path d="M560 315 L515 270" stroke="#e11d48" stroke-width="5" fill="none" class="a" style="animation-name:fade;animation-delay:.45s"/>
+        <polygon points="512,267 530,274 520,286" fill="#e11d48" class="a" style="animation-name:fade;animation-delay:.45s"/>
+      </svg>
+    </div>
+    <figcaption>خارطة القطع زي ما ظهرت في الفيديو. <a href="https://www.youtube.com/watch?v=4IN6gVNHJsY&amp;t=45" target="_blank" rel="noopener">شوف الجزء ده (0:45)</a></figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>01 CPU · 02 RAM · 03 SSD/HDD · 04 GPU · 05 PSU — وكل واحدة ليها وظيفة مختلفة تمامًا.</span></div>
+</section>
+<section class="slide" data-slide="4">
+  <p class="kicker">العقل والذاكرة</p>
+  <h2>CPU و RAM</h2>
+  <p class="en">processor and memory</p>
+  <p class="lede">المعالج هو اللي بينفّذ الأوامر ويعالج البيانات — عقل الجهاز. والرام هي الذاكرة المؤقتة اللي البرامج بتشتغل فيها.</p>
+  <figure>
+    <svg viewBox="0 0 400 200" role="img" aria-label="CPU زي العقل وRAM زي مساحة المكتب">
+      <g class="a" style="animation-name:rise;animation-delay:.1s">
+        <rect class="box" x="205" y="8" width="180" height="76" rx="9"/>
+        <text class="lbl t-mid" x="295" y="30" style="font-size:13px">CPU · العقل</text>
+        <text class="lbl-sm t-mid" x="295" y="52">Core / Thread · GHz · Cache</text>
+        <text class="lbl-sm t-mid" x="295" y="72">بطيء؟ شوف الـCPU usage</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.26s">
+        <rect class="box" x="15" y="8" width="180" height="76" rx="9"/>
+        <text class="lbl t-mid" x="105" y="30" style="font-size:13px">RAM · مساحة المكتب</text>
+        <text class="lbl-sm t-mid" x="105" y="52">بتشيل اللي شغال عليه دلوقتي</text>
+        <text class="mono-s t-mid" x="105" y="72">DDR4 · DDR5</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.5s">
+        <text class="lbl-sm t-mid" x="200" y="112" style="fill:#0f766e">رام أكتر = برامج أكتر شغالة في نفس الوقت</text>
+        <text class="lbl-sm t-mid" x="200" y="138" style="fill:#b3261e">وأهم ملاحظة: الرام بتفقد كل حاجة أول ما الجهاز يتقفل</text>
+        <text class="mono-s t-mid" x="200" y="168">volatile memory</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="take"><span class="dot"></span><span>عشان كده اللي مش محفوظ بيتضيع مع الكهرباء: الرام مش مكان تخزين، هي مكان شغل.</span></div>
+</section>
+<section class="slide" data-slide="5">
+  <p class="kicker">التخزين</p>
+  <h2>HDD و SSD: الفرق اللي بتحسّه</h2>
+  <p class="en">storage types</p>
+  <p class="lede">وحدات التخزين هي اللي بتحفظ نظام التشغيل والبرامج والملفات. نوعين أساسيين، والفرق بينهم بيغيّر تجربة الجهاز كلها.</p>
+  <figure>
+    <svg viewBox="0 0 400 200" role="img" aria-label="مقارنة HDD و SSD">
+      <g class="a" style="animation-name:rise;animation-delay:.1s">
+        <rect class="box" x="205" y="8" width="180" height="80" rx="9"/>
+        <text class="lbl t-mid" x="295" y="30" style="font-size:13px">HDD</text>
+        <text class="lbl-sm t-mid" x="295" y="52">أقراص مغناطيسية وأجزاء ميكانيكية</text>
+        <text class="lbl-sm t-mid" x="295" y="72">أرخص لكل جيجا</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.26s">
+        <rect class="box" x="15" y="8" width="180" height="80" rx="9" fill="#e6f2f0" stroke="#9dcfc8"/>
+        <text class="lbl t-mid" x="105" y="30" style="font-size:13px">SSD</text>
+        <text class="lbl-sm t-mid" x="105" y="52">شرائح إلكترونية، أسرع في البوت</text>
+        <text class="mono-s t-mid" x="105" y="72">SATA · NVMe</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.5s">
+        <text class="lbl-sm t-mid" x="200" y="116" style="fill:#0f766e">جهاز قديم على HDD؟ تركيب SSD بيحسّن الأداء بشكل واضح</text>
+        <text class="lbl-sm t-mid" x="200" y="144" style="fill:#6c7480">NVMe أسرع من SATA على الأجهزة اللي بتدعمه</text>
+        <text class="mono-s t-mid" x="200" y="172">boot + open apps</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="take"><span class="dot"></span><span>«الجهاز بقى بطيء» في جهاز قديم: الترقية اللي بتفرق أكتر من غيرها غالبًا SSD.</span></div>
+</section>
+<section class="slide" data-slide="6">
+  <p class="kicker">الباقي</p>
+  <h2>GPU · PSU · تبريد · كارت شبكة</h2>
+  <p class="en">graphics, power, cooling, network</p>
+  <p class="lede">أربع قطع بتكمّل الصورة: واحدة بترسم على الشاشة، وواحدة بتغذّي بالكهرباء، وواحدة بتحافظ على الحرارة، وواحدة بتوصّلك بالشبكة.</p>
+  <figure>
+    <svg viewBox="0 0 400 210" role="img" aria-label="GPU وPSU والتبريد وكارت الشبكة">
+      <g class="a" style="animation-name:rise;animation-delay:.08s">
+        <rect class="box" x="205" y="6" width="180" height="44" rx="8"/>
+        <text class="lbl t-mid" x="295" y="24" style="font-size:12px">GPU · كارت الشاشة</text>
+        <text class="lbl-sm t-mid" x="295" y="42">مدمج أو منفصل</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.2s">
+        <rect class="box" x="15" y="6" width="180" height="44" rx="8"/>
+        <text class="lbl t-mid" x="105" y="24" style="font-size:12px">PSU · الباور</text>
+        <text class="lbl-sm t-mid" x="105" y="42">كهرباء مناسبة للقطع</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.32s">
+        <rect class="box" x="205" y="58" width="180" height="44" rx="8"/>
+        <text class="lbl t-mid" x="295" y="76" style="font-size:12px">Cooling · التبريد</text>
+        <text class="lbl-sm t-mid" x="295" y="94">حرارة عالية = أداء أقل</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.44s">
+        <rect class="box" x="15" y="58" width="180" height="44" rx="8"/>
+        <text class="lbl t-mid" x="105" y="76" style="font-size:12px">NIC · كارت الشبكة</text>
+        <text class="lbl-sm t-mid" x="105" y="94">إيثرنت أو واي فاي + MAC</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.6s">
+        <text class="lbl-sm t-mid" x="200" y="132" style="fill:#b3261e">التبريد الضعيف بيخلي المعالج يقلل سرعته: thermal throttling</text>
+        <text class="lbl-sm t-mid" x="200" y="160" style="fill:#0f766e">الـMAC عنوان مرتبط بكارت الشبكة نفسه</text>
+        <text class="mono-s t-mid" x="200" y="188">integrated vs dedicated</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="take"><span class="dot"></span><span>جهاز بيسخن وبطيء مش بالضرورة عايز فورمات: نضّف التبريد الأول.</span></div>
+</section>
+<section class="slide" data-slide="7">
+  <p class="kicker">من الزرار للويندوز</p>
+  <h2>بيحصل إيه لما تدوس زرار التشغيل؟</h2>
+  <p class="en">boot sequence</p>
+  <p class="lede">خمس خطوات بالترتيب، وكل خطوة ليها قطعة مسؤولة — وده اللي بيخليك تعرف سبب «مش بيفتح» من غير تخمين.</p>
+  <figure>
+    <svg viewBox="0 0 400 205" role="img" aria-label="تسلسل التشغيل">
+      <g class="a" style="animation-name:rise;animation-delay:.06s">
+        <rect class="box" x="270" y="8" width="116" height="40" rx="8" fill="#e6f2f0" stroke="#9dcfc8"/>
+        <text class="lbl-sm t-mid" x="328" y="26">1 · PSU بيغذّي</text>
+        <text class="lbl-sm t-mid" x="328" y="42">القطع بالكهرباء</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.18s">
+        <rect class="box" x="146" y="8" width="116" height="40" rx="8"/>
+        <text class="lbl-sm t-mid" x="204" y="26">2 · BIOS/UEFI</text>
+        <text class="lbl-sm t-mid" x="204" y="42">بيفحص القطع (POST)</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.3s">
+        <rect class="box" x="14" y="8" width="116" height="40" rx="8"/>
+        <text class="lbl-sm t-mid" x="72" y="26">3 · يدور على</text>
+        <text class="lbl-sm t-mid" x="72" y="42">وحدة التخزين</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.42s">
+        <rect class="box" x="205" y="62" width="180" height="40" rx="8"/>
+        <text class="lbl-sm t-mid" x="295" y="80">4 · يحمّل الويندوز</text>
+        <text class="lbl-sm t-mid" x="295" y="96">من التخزين للرام</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.54s">
+        <rect class="box" x="14" y="62" width="180" height="40" rx="8"/>
+        <text class="lbl-sm t-mid" x="104" y="80">5 · جاهز للاستخدام</text>
+        <text class="lbl-sm t-mid" x="104" y="96">والبرامج تشتغل</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.7s">
+        <text class="lbl-sm t-mid" x="200" y="132" style="fill:#0f766e">POST = فحص أولي للقطع؛ لو قطعة أساسية بايظة الجهاز بيقف هنا</text>
+        <text class="mono-s t-mid" x="200" y="162">power → POST → boot device → OS → ready</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="take"><span class="dot"></span><span>لو الجهاز «مش بيفتح» خالص: أول شك = الباور، مش الويندوز.</span></div>
+</section>
+<section class="slide" data-slide="8">
+  <p class="kicker">تطبيق عملي</p>
+  <h2>اقرا مواصفات جهازك بنفسك</h2>
+  <p class="en">hands-on</p>
+  <p class="lede">الفيديو بيديك تلات أدوات في الويندوز تشوف بيهم كل قطعة ومواصفاتها، من غير أي برنامج خارجي.</p>
+  <figure>
+    <svg viewBox="0 0 400 195" role="img" aria-label="أدوات قراءة المواصفات">
+      <g class="a" style="animation-name:rise;animation-delay:.1s">
+        <rect class="box" x="14" y="8" width="372" height="40" rx="8"/>
+        <text class="lbl-sm t-mid" x="200" y="26">Ctrl + Shift + Esc → Task Manager → Performance</text>
+        <text class="lbl-sm t-mid" x="200" y="42" style="fill:#6c7480">CPU · RAM · التخزين · كارت الشاشة</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.26s">
+        <rect class="box" x="14" y="56" width="372" height="40" rx="8"/>
+        <text class="mono t-mid" x="200" y="74">Windows + R → msinfo32</text>
+        <text class="lbl-sm t-mid" x="200" y="90" style="fill:#6c7480">معلومات تفصيلية عن الجهاز</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.42s">
+        <rect class="box" x="14" y="104" width="372" height="40" rx="8"/>
+        <text class="lbl-ar t-mid" x="200" y="122">Device Manager</text>
+        <text class="lbl-sm t-mid" x="200" y="138" style="fill:#6c7480">الأجهزة المتوصلة والدرايفرات بتاعتها</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.6s">
+        <text class="lbl-sm t-mid" x="200" y="172" style="fill:#0f766e">واجب المحاضرة: استخرج مواصفات جهازك — المعالج، حجم الرام، نوع التخزين، كارت الشاشة</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="take"><span class="dot"></span><span>أول حاجة تعملها في أي تذكرة «بطيء»: Task Manager، وتشوف إيه اللي واخد المعالج أو الرام.</span></div>
+</section>
+<section class="slide" data-slide="9">
+  <p class="kicker">اختبر نفسك</p>
+  <h2>ستة أسئلة على المحاضرة</h2>
+  <p class="en">check yourself</p>
+  <div class="quiz" id="quiz">
+    <div class="q" data-answer="1" data-why="الفيديو بيقول: الهاردوير كل قطعة مادية نشوفها ونلمسها، والسوفتوير هو البرامج وأنظمة التشغيل اللي بتشتغل على الجهاز.">
+      <p class="q-text"><span class="q-num">1</span><span>إيه الفرق الأساسي بين الهاردوير والسوفتوير؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">الهاردوير غالي والسوفتوير رخيص</button>
+        <button class="opt" type="button">الهاردوير قطع مادية، والسوفتوير برامج</button>
+        <button class="opt" type="button">الهاردوير للشاشة والسوفتوير للكيبورد</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="الفيديو بيقول إن المذربورد هي اللوحة الأساسية اللي بتوصّل قطع الكمبيوتر ببعض وبتسمح بتبادل البيانات، وفيها فتحات المعالج والرام والتخزين.">
+      <p class="q-text"><span class="q-num">2</span><span>وظيفة المذربورد إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">بتخزّن الملفات</button>
+        <button class="opt" type="button">بتزوّد الكهربا</button>
+        <button class="opt" type="button">بتوصّل القطع ببعضها وبتسمح بتبادل البيانات</button>
+      </div>
+    </div>
+    <div class="q" data-answer="0" data-why="الفيديو بيشرح الرام بمساحة المكتب اللي بتحط عليه الملفات اللي بتشتغل عليها، وبيأكد إنها بتفقد بياناتها أول ما الجهاز يتقفل.">
+      <p class="q-text"><span class="q-num">3</span><span>الرام بتفقد البيانات اللي فيها امتى؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">أول ما الجهاز يتقفل</button>
+        <button class="opt" type="button">بعد أسبوع</button>
+        <button class="opt" type="button">عمرها ما بتفقدها</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1" data-why="الفيديو بيقول إن الـSSD بتعتمد على شرائح إلكترونية وأسرع في تحميل الويندوز وفتح البرامج، والـHDD أقراص مغناطيسية وأجزاء ميكانيكية وأرخص لكل جيجا.">
+      <p class="q-text"><span class="q-num">4</span><span>ليه SSD أسرع من HDD؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">لأنه أكبر في الحجم</button>
+        <button class="opt" type="button">لأنه شرائح إلكترونية من غير أجزاء ميكانيكية</button>
+        <button class="opt" type="button">لأنه بيشتغل على الشبكة</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="الفيديو بيسمّي الظاهرة thermal throttling: لو التبريد مش كفاية، المعالج بيقلل أداءه بسبب الحرارة.">
+      <p class="q-text"><span class="q-num">5</span><span>لو التبريد ضعيف، بيحصل إيه في المعالج؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">بيزيد أداءه</button>
+        <button class="opt" type="button">مش بيتأثر</button>
+        <button class="opt" type="button">بيقلل أداءه بسبب الحرارة (thermal throttling)</button>
+      </div>
+    </div>
+    <div class="q" data-answer="0" data-why="تسلسل الفيديو: الباور يغذّي القطع، بعدها BIOS/UEFI بيعمل فحص أولي (POST)، بعدها بيدور على وحدة التخزين اللي عليها النظام، ويحمّل الويندوز.">
+      <p class="q-text"><span class="q-num">6</span><span>أول حاجة بتحصل لما تدوس زرار التشغيل؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">الباور بيغذّي القطع بالكهرباء</button>
+        <button class="opt" type="button">الويندوز بيبدأ يحمّل</button>
+        <button class="opt" type="button">الشاشة بتشتغل على طول</button>
+      </div>
+    </div>
+    <p class="score" id="score" role="status">جاوبت 0 من 6، وصح 0.</p>
+    <button class="replay" type="button" id="reset">↻ جرّب من الأول</button>
+  </div>
+  <div class="take"><span class="dot"></span><span>المصدر: فيديو محمود عبدالوهاب، «كورس IT Career | Ep2 - شرح قطع الكمبيوتر من الصفر» (5:30). الملخص من النص الكامل للفيديو ووصفه.</span></div>
+  <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="../index.html">فهرس القناة</a>
+</section>
+</main>
+  <nav class="nav">
+    <button class="btn" id="prev" type="button">السابق</button>
+    <button class="btn primary" id="next" type="button">التالي</button>
+  </nav>
+</div>
+<script>
+(function(){
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  var count = document.getElementById('count');
+  var bar = document.getElementById('bar');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var TOTAL = document.querySelectorAll('.q').length;
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, k){
+      s.classList.toggle('active', k === i);
+      s.classList.remove('go');
+    });
+    var s = slides[i];
+    void s.offsetWidth;
+    s.classList.add('go');
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    window.scrollTo(0, 0);
+    try { if (history.replaceState) history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  function replay(){
+    var s = slides[i];
+    s.classList.remove('go');
+    void s.offsetWidth;
+    s.classList.add('go');
+  }
+  prev.addEventListener('click', function(){ show(i - 1); });
+  next.addEventListener('click', function(){ show(i + 1); });
+  [].slice.call(document.querySelectorAll('[data-replay]')).forEach(function(b){
+    b.addEventListener('click', replay);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft' || e.key === 'PageDown') { show(i + 1); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageUp') { show(i - 1); }
+    else if (e.key === ' ') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'r' || e.key === 'R') { replay(); }
+  });
+  var sx = 0, sy = 0;
+  document.addEventListener('touchstart', function(e){
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive: true});
+  document.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 55) { show(dx < 0 ? i + 1 : i - 1); }
+  }, {passive: true});
+
+  var answered = 0, correct = 0;
+  var score = document.getElementById('score');
+  [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+    var ans = parseInt(q.getAttribute('data-answer'), 10);
+    var why = q.getAttribute('data-why');
+    var opts = [].slice.call(q.querySelectorAll('.opt'));
+    var done = false;
+    opts.forEach(function(btn, k){
+      btn.addEventListener('click', function(){
+        if (done) return;
+        done = true;
+        opts.forEach(function(o, j){
+          o.disabled = true;
+          if (j === ans) o.classList.add('right');
+          if (j === k && k !== ans) o.classList.add('wrong');
+        });
+        var note = document.createElement('p');
+        note.className = 'why ' + (k === ans ? 'ok' : 'no');
+        note.textContent = (k === ans ? 'صح. ' : 'مش صح. ') + why;
+        q.appendChild(note);
+        answered++;
+        if (k === ans) correct++;
+        score.textContent = 'جاوبت ' + answered + ' من ' + TOTAL + '، وصح ' + correct + '.';
+      });
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    answered = 0; correct = 0;
+    score.textContent = 'جاوبت 0 من ' + TOTAL + '، وصح 0.';
+    [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+      [].slice.call(q.querySelectorAll('.opt')).forEach(function(o){
+        o.disabled = false; o.classList.remove('right', 'wrong');
+      });
+      var w = q.querySelector('.why');
+      if (w) w.parentNode.removeChild(w);
+    });
+    replay();
+  });
+
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  show(isFinite(start) && start > 0 ? start - 1 : 0);
+})();
+</script>
+<script>window.SERIES_ID='ch';</script>
+<script src="https://omar3337x.github.io/summaries/deck-extras.js" defer></script>
+</body>
+</html>

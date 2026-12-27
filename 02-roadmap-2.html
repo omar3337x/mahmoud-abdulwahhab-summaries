@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roadmap 2 · مسارات الـIT الخمسة · شرح مصوّر</title>
+<style>
+:root{
+  --ink:#14161a; --muted:#6c7480; --line:#e3e4e8; --soft:#f7f6f3; --card:#fff;
+  --teal:#0f766e; --teal-soft:#e6f2f0; --teal-line:#9dcfc8;
+  --indigo:#3b4cca; --indigo-soft:#eceefb;
+  --amber:#a85a06; --amber-soft:#fbf0e0; --amber-line:#e6cba0;
+  --red:#b3261e; --red-soft:#fbeae8;
+  --blue:#1d4ed8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#e9e7e2; color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+.app{max-width:760px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--card);display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:9px 16px 7px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.count{font-size:12.5px;color:var(--muted);direction:ltr;font-variant-numeric:tabular-nums}
+.track{height:3px;background:var(--line);border-radius:2px;margin-top:7px;overflow:hidden}
+.bar{height:100%;width:10%;background:var(--teal);border-radius:2px;transition:width .35s ease}
+main{flex:1;padding:16px 16px 132px}
+.slide{display:none}
+.slide.active{display:block}
+.kicker{font-size:12px;letter-spacing:.06em;color:var(--teal);font-weight:700;margin:0 0 2px}
+.kicker.n{color:var(--muted);font-weight:600;letter-spacing:0}
+h2{font-size:23px;line-height:1.4;margin:2px 0 2px;font-weight:800;letter-spacing:-.2px}
+.en{display:inline-block;direction:ltr;font-size:12.5px;color:var(--muted);letter-spacing:.05em;margin-bottom:8px}
+.lede{font-size:15.5px;margin:0 0 12px;color:#31363d}
+figure{margin:0 0 10px}
+svg{width:100%;height:auto;display:block;overflow:visible;max-width:540px;margin:0 auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.disc{font-size:12.5px;line-height:1.7;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 12px}
+.disc a{color:var(--teal);text-decoration:underline;font-weight:600}
+.take{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;margin:12px 0 0}
+.take b{font-weight:700}
+.dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-top:9px}
+.add{display:inline-block;font-size:10.5px;line-height:1;padding:3px 6px;border-radius:6px;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line);vertical-align:middle;margin-inline-start:5px;font-weight:700;letter-spacing:.02em}
+details.gloss{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+details.gloss summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px;list-style:none}
+details.gloss summary::-webkit-details-marker{display:none}
+details.gloss summary::before{content:"＋ ";font-weight:700}
+details.gloss[open] summary::before{content:"− "}
+details.gloss dl{margin:8px 0 0}
+details.gloss dt{font-weight:700;margin-top:8px;direction:ltr;text-align:right}
+details.gloss dd{margin:1px 0 0;color:#3a4048}
+.replay{margin-top:10px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.replay:active{background:var(--soft)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid var(--line);z-index:30}
+.btn{flex:1;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px 10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:disabled{opacity:.3;cursor:default}
+.slide .a{animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.75,.3,1);animation-fill-mode:both;animation-play-state:paused;transform-box:view-box}
+.slide.go .a{animation-play-state:running}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{opacity:0;transform:scale(.82)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:var(--len,60)}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes flash{0%{opacity:0}35%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .slide .a{animation-duration:.001s!important;animation-delay:0s!important}
+}
+.box{fill:#fff;stroke:#c9ccd2;stroke-width:1.6}
+.box-soft{fill:var(--soft);stroke:#d5d7db;stroke-width:1.4}
+.chip{fill:#fff;stroke:var(--teal);stroke-width:1.6}
+.link{stroke:#c6c9cf;stroke-width:2;fill:none}
+.link-teal{stroke:var(--teal-line);stroke-width:2;fill:none}
+.link-dash{stroke:#c6c9cf;stroke-width:2;fill:none;stroke-dasharray:5 5}
+.t-mid{text-anchor:middle;dominant-baseline:middle}
+.t-end{text-anchor:end;dominant-baseline:middle}
+.t-rs{text-anchor:start;dominant-baseline:middle}
+.lbl{font-size:15px;font-weight:700;fill:var(--ink)}
+.lbl-sm{font-size:12px;fill:var(--muted)}
+.lbl-ar{font-size:13px;fill:var(--ink);font-weight:600}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;fill:var(--ink);direction:ltr}
+.mono-s{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:10.5px;fill:var(--muted);direction:ltr}
+.tag{font-size:11.5px;font-weight:700;fill:var(--teal)}
+.quiz .q{border-top:1px solid var(--line);padding:16px 0 4px}
+.quiz .q:first-of-type{border-top:0;padding-top:4px}
+.q-text{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;font-weight:700;margin:0 0 10px;line-height:1.5}
+.q-num{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;margin-top:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:right;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;font:inherit;font-size:14.5px;line-height:1.45;color:var(--ink);cursor:pointer}
+.opt:active{background:var(--soft)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#0f766e;background:#e6f2f0;color:#0b5f59;font-weight:700}
+.opt.wrong{border-color:#b3261e;background:#fbeae8;color:#8f1d17}
+.why{font-size:13.5px;margin:9px 0 0;padding:9px 11px;border-radius:10px;background:var(--soft);color:#3a4048;line-height:1.6}
+.why.ok{background:#e6f2f0;color:#0b5f59}
+.why.no{background:#fbeae8;color:#8f1d17}
+.score{font-size:14px;color:#3a4048;margin:18px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--soft);font-weight:700}
+.back{display:inline-block;font-size:13px;color:var(--teal);text-decoration:none;margin-top:10px}
+
+.homefab{position:fixed;bottom:78px;left:12px;z-index:60;background:#14161a;color:#fff;text-decoration:none;border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;gap:6px}
+.homefab:active{opacity:.85}
+.seriesnav{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;flex-wrap:wrap}
+.seriesnav a{color:#0f766e;text-decoration:none;font-weight:700}
+.seriesnav a:hover{text-decoration:underline}
+.seriesnav .sn-sep{color:#c7ccd3}
+.seriesnav .sn-cur{color:#6c7480}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Roadmap 2 · مسارات الـIT الخمسة · شرح مصوّر">
+<meta property="og:description" content="عمر خلص الخطوات الخمس وعارف يبدأ منين. بس فيه سؤال تاني: IT مش تخصص واحد. الفيديو ده بيعرّفه أشهر خمس مسارات، وكل واحد بيشتغل فيه إيه.">
+<meta property="og:url" content="https://omar3337x.github.io/mahmoud-abdulwahhab-summaries/summaries/02-roadmap-2.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://omar3337x.github.io/summaries/deck-extras.css?v=8">
+</head>
+<body>
+<a class="homefab" href="https://omar3337x.github.io/summaries/">⌂ الرئيسية</a>
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <span class="brand">IT Career Roadmap · 2 · شرح مصوّر من فيديو محمود عبدالوهاب</span>
+      <span class="count" id="count">1 / 10</span>
+    </div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <div class="seriesnav"><a href="01-roadmap-1.html">‹ حلقة 1</a><span class="sn-sep">·</span><span class="sn-cur">حلقة 2</span><span class="sn-sep">·</span><a href="03-roadmap-3.html">حلقة 3 ›</a></div>
+  </header>
+  <main id="main">
+<!-- ============ 1 · العنوان ============ -->
+<section class="slide" data-slide="1">
+  <p class="kicker n">Roadmap 2 · مسارات المجال</p>
+  <h2>قبل ما تذاكر: اختار مسارك</h2>
+  <p class="en">five paths, one field</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=NYWQ8neelxc" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/@mahmoudabdulwahhab" target="_blank" rel="noopener">قناة محمود عبدالوهاب</a></p>
+  <p class="lede">عمر خلص الخطوات الخمس وعارف يبدأ منين. بس فيه سؤال تاني: IT مش تخصص واحد. الفيديو ده بيعرّفه أشهر خمس مسارات، وكل واحد بيشتغل فيه إيه.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 250" role="img" aria-label="مجال IT بيتفرع لخمس مسارات">
+      <g class="a" style="animation-name:pop;animation-delay:.1s">
+        <rect x="152" y="6" width="96" height="32" rx="9" fill="#14161a"/>
+        <text class="mono t-mid" x="200" y="22" style="fill:#fff;font-size:13px;font-weight:700">IT</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.3s">
+        <path class="link" d="M200 38 V52"/>
+        <path class="link" d="M70 52 H330"/>
+        <path class="link" d="M70 52 V64"/>
+        <path class="link" d="M200 52 V64"/>
+        <path class="link" d="M330 52 V64"/>
+        <path class="link" d="M110 52 V118"/>
+        <path class="link" d="M290 52 V118"/>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.45s">
+        <rect class="box" x="270" y="64" width="120" height="46" rx="8"/>
+        <text class="lbl-ar t-mid" x="330" y="80">Help Desk</text>
+        <text class="lbl-sm t-mid" x="330" y="97">البوابة</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.6s">
+        <rect class="box" x="140" y="64" width="120" height="46" rx="8"/>
+        <text class="lbl-ar t-mid" x="200" y="80">Network</text>
+        <text class="lbl-sm t-mid" x="200" y="97">Engineer</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.75s">
+        <rect class="box" x="10" y="64" width="120" height="46" rx="8"/>
+        <text class="lbl-ar t-mid" x="70" y="80">System</text>
+        <text class="lbl-sm t-mid" x="70" y="97">Administrator</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.9s">
+        <rect class="box" x="270" y="118" width="120" height="46" rx="8"/>
+        <text class="lbl-ar t-mid" x="330" y="134">Cyber</text>
+        <text class="lbl-sm t-mid" x="330" y="151">Security</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:1.05s">
+        <rect class="box" x="10" y="118" width="120" height="46" rx="8"/>
+        <text class="lbl-ar t-mid" x="70" y="134">Cloud</text>
+        <text class="lbl-sm t-mid" x="70" y="151">Computing</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:1.2s">
+        <text class="lbl-sm t-mid" x="200" y="196" style="fill:#0f766e">خمس مسارات، وكل واحد طبيعة شغله مختلفة</text>
+        <text class="lbl-sm t-mid" x="200" y="220">الفيديو بيمشي عليهم بالترتيب: Help Desk ← Network ← SysAdmin ← Security ← Cloud</text>
+        <text class="mono-s t-mid" x="200" y="242">helpdesk · network · sysadmin · security · cloud</text>
+      </g>
+    </svg>
+    <figcaption>مش لازم تختار دلوقتي. المطلوب تعرف الفروق قبل ما تحط وقتك في حاجة.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>عمر مش محتاج يعرف كل مسار بالتفصيل. محتاج يعرف <b>أي واحد فيهم شبه اللي بيحبه</b>.</span></div>
+</section>
+
+<!-- ============ 2 · ليه ============ -->
+<section class="slide" data-slide="2">
+  <p class="kicker">المشكلة</p>
+  <h2>المجال واسع، ووقتك مش واسع</h2>
+  <p class="en">why picking a path comes first</p>
+  <p class="lede">كلام الفيديو: المجال كبير وفيه تخصصات كتير، وكل تخصص طبيعته مختلفة. لو مشيت من غير مسار، ممكن تتعلم حاجات مش هتحتاجها.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 214" role="img" aria-label="مقارنة: التعلم بلا مسار مقابل التعلم بمسار">
+      <text class="lbl-sm t-mid" x="290" y="14" style="fill:#b3261e;font-weight:700">بلا مسار</text>
+      <text class="lbl-sm t-mid" x="105" y="14" style="fill:#0f766e;font-weight:700">بمسار</text>
+      <g class="a" style="animation-name:fade;animation-delay:.2s">
+        <rect x="212" y="28" width="164" height="30" rx="7" fill="#fbeae8" stroke="#e8b6b1" stroke-width="1.2"/>
+        <text class="lbl-sm t-mid" x="294" y="47">كورس شبكات</text>
+        <rect x="212" y="64" width="164" height="30" rx="7" fill="#fbeae8" stroke="#e8b6b1" stroke-width="1.2"/>
+        <text class="lbl-sm t-mid" x="294" y="83">كورس سيرفرات</text>
+        <rect x="212" y="100" width="164" height="30" rx="7" fill="#fbeae8" stroke="#e8b6b1" stroke-width="1.2"/>
+        <text class="lbl-sm t-mid" x="294" y="119">كورس سيكيوريتي</text>
+        <rect x="212" y="136" width="164" height="30" rx="7" fill="#fbeae8" stroke="#e8b6b1" stroke-width="1.2"/>
+        <text class="lbl-sm t-mid" x="294" y="155">كورس كلاود</text>
+        <text class="lbl-sm t-mid" x="294" y="190" style="fill:#b3261e">وقت كبير · مهارة قليلة</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.5s">
+        <rect x="24" y="28" width="164" height="30" rx="7" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.4"/>
+        <text class="lbl-sm t-mid" x="106" y="47">أساسيات مشتركة</text>
+        <rect x="24" y="70" width="164" height="46" rx="7" fill="#fff" stroke="#0f766e" stroke-width="1.8"/>
+        <text class="lbl-ar t-mid" x="106" y="90">مسارك</text>
+        <text class="lbl-sm t-mid" x="106" y="107">اللي بتحبه</text>
+        <path class="link-teal" d="M106 58 V68"/>
+        <text class="lbl-sm t-mid" x="106" y="190" style="fill:#0f766e">نفس الوقت · مهارة تتحسب</text>
+      </g>
+    </svg>
+    <figcaption>الفرق مش في كمية اللي تتعلمه. الفرق إن اللي تتعلمه يبقى ليه هدف.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>زي واحد بيجهّز شنطة سفر لكل الرحلات في نفس الوقت: هيتقل، ومش هيسافر.</span></div>
+</section>
+
+<!-- ============ 3 · Help Desk ============ -->
+<section class="slide" data-slide="3">
+  <p class="kicker">مسار 1 من 5</p>
+  <h2>IT Help Desk: البوابة</h2>
+  <p class="en">it help desk · the entry point</p>
+  <p class="lede">الفيديو بيوصفه بأنه مناسب جدًا كنقطة بداية: بتتعامل مع مشاكل المستخدمين بشكل مباشر.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 186" role="img" aria-label="مهارات Help Desk: مشاكل المستخدمين، ويندوز، طابعات، برامج، أساسيات شبكة">
+      <g class="a" style="animation-name:rise;animation-delay:.15s">
+        <rect class="box" x="20" y="10" width="360" height="30" rx="7"/>
+        <text class="lbl-ar t-mid" x="200" y="25">مشاكل المستخدمين · User issues</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.3s">
+        <rect class="box" x="20" y="46" width="360" height="30" rx="7"/>
+        <text class="lbl-ar t-mid" x="200" y="61">Windows</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.45s">
+        <rect class="box" x="20" y="82" width="360" height="30" rx="7"/>
+        <text class="lbl-ar t-mid" x="200" y="97">الطابعات · Printers</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.6s">
+        <rect class="box" x="20" y="118" width="360" height="30" rx="7"/>
+        <text class="lbl-ar t-mid" x="200" y="133">البرامج · Software</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.75s">
+        <rect x="20" y="154" width="360" height="30" rx="7" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="200" y="169">أساسيات الشبكة · Networking basics</text>
+      </g>
+    </svg>
+    <figcaption>لاحظ آخر سطر: حتى Help Desk محتاج أساسيات شبكة. ده اللي بيخلي الأساسيات المشتركة مهمة.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>زي الاستقبال في المستشفى: أول واحد بيشوف الحالة، بيفرزها، ويوجّهها صح.</span></div>
+  <details class="gloss">
+    <summary>المصطلحات</summary>
+    <dl>
+      <dt>Help Desk</dt><dd>نقطة الاتصال الأولى للموظفين لما تحصل مشكلة في جهاز أو برنامج.</dd>
+    </dl>
+  </details>
+</section>
+<!-- ============ 4 · Network ============ -->
+<section class="slide" data-slide="4">
+  <p class="kicker">مسار 2 من 5</p>
+  <h2>Network Engineer: لو بتحب الشبكات</h2>
+  <p class="en">network engineer · networks &amp; infrastructure</p>
+  <p class="lede">الفيديو بيربطه بحاجة واحدة: إنك تكون بتحب الشبكات والـinfrastructure. اللي بتتعلمه فيه واضح.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 150" role="img" aria-label="مهارات Network Engineer: Switching، Routing، VLANs، Subnetting">
+      <g class="a" style="animation-name:pop;animation-delay:.15s">
+        <rect class="box" x="208" y="10" width="176" height="56" rx="9"/>
+        <text class="mono t-mid" x="296" y="32" style="font-size:13px;font-weight:700;fill:#0f766e">Switching</text>
+        <text class="lbl-sm t-mid" x="296" y="52">توصيل الأجهزة ببعض</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.3s">
+        <rect class="box" x="16" y="10" width="176" height="56" rx="9"/>
+        <text class="mono t-mid" x="104" y="32" style="font-size:13px;font-weight:700;fill:#3b4cca">Routing</text>
+        <text class="lbl-sm t-mid" x="104" y="52">توصيل الشبكات ببعض</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.45s">
+        <rect class="box" x="208" y="80" width="176" height="56" rx="9"/>
+        <text class="mono t-mid" x="296" y="102" style="font-size:13px;font-weight:700;fill:#a85a06">VLANs</text>
+        <text class="lbl-sm t-mid" x="296" y="122">تقسيم الـSwitch منطقيًا</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.6s">
+        <rect class="box" x="16" y="80" width="176" height="56" rx="9"/>
+        <text class="mono t-mid" x="104" y="102" style="font-size:13px;font-weight:700;fill:#b3261e">Subnetting</text>
+        <text class="lbl-sm t-mid" x="104" y="122">تقسيم عناوين الشبكة</text>
+      </g>
+    </svg>
+    <figcaption>نفس الـSubnetting اللي كان في Roadmap 1. الفرق إن هنا بقى شغلك اليومي.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>زي مهندس طرق: بيحدد الشوارع، والمحولات، والمسارات، ويسأل «الحركة هتعدّي منين».</span></div>
+  <details class="gloss">
+    <summary>المصطلحات</summary>
+    <dl>
+      <dt>Switching</dt><dd>توصيل الأجهزة داخل نفس الشبكة عبر Switch.</dd>
+      <dt>Routing</dt><dd>توصيل شبكة بشبكة تانية عبر Router.</dd>
+      <dt>VLAN</dt><dd>تقسيم Switch واحد لشبكات منطقية منفصلة.</dd>
+    </dl>
+  </details>
+</section>
+
+<!-- ============ 5 · SysAdmin ============ -->
+<section class="slide" data-slide="5">
+  <p class="kicker">مسار 3 من 5</p>
+  <h2>System Administrator: اللي بيدير السيرفرات</h2>
+  <p class="en">system administrator · servers &amp; users</p>
+  <p class="lede">الفيديو بيقول: مسؤول عن إدارة السيرفرات، والمستخدمين، والصلاحيات، والـActive Directory، والـGroup Policy.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 214" role="img" aria-label="مهام System Administrator: سيرفرات، مستخدمين وصلاحيات، Active Directory، Group Policy">
+      <g class="a" style="animation-name:rise;animation-delay:.15s">
+        <rect class="box" x="20" y="10" width="360" height="30" rx="7"/>
+        <text class="lbl-ar t-mid" x="200" y="25">السيرفرات · Servers</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.3s">
+        <rect class="box" x="20" y="46" width="360" height="30" rx="7"/>
+        <text class="lbl-ar t-mid" x="200" y="61">المستخدمين والصلاحيات · Users &amp; Permissions</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.45s">
+        <rect x="20" y="82" width="360" height="30" rx="7" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="200" y="97">Active Directory</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.6s">
+        <rect class="box" x="20" y="118" width="360" height="30" rx="7"/>
+        <text class="lbl-ar t-mid" x="200" y="133">Group Policy</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.8s">
+        <text class="lbl-sm t-mid" x="200" y="176">الـAD و الـGroup Policy كانوا في Roadmap 1 كاسمين. هنا بقوا شغل.</text>
+        <text class="mono-s t-mid" x="200" y="200">servers · users · permissions · AD · GPO</text>
+      </g>
+    </svg>
+    <figcaption>ده المسار اللي بيحوّل «أساسيات الشركة» اللي في Roadmap 1 لمهنة كاملة.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>زي أمين مخزن وشؤون موظفين في نفس الوقت: مين الموظف، وعنده مفتاح إيه، ومسموح له يدخل فين.</span></div>
+  <details class="gloss">
+    <summary>المصطلحات</summary>
+    <dl>
+      <dt>Group Policy</dt><dd>قواعد بتتطبّق على مجموعة مستخدمين أو أجهزة في الشركة مرة واحدة.</dd>
+      <dt>Permissions</dt><dd>مين مسموح له يقرأ أو يعدّل أو يدخل على إيه.</dd>
+    </dl>
+  </details>
+</section>
+
+<!-- ============ 6 · Security ============ -->
+<section class="slide" data-slide="6">
+  <p class="kicker">مسار 4 من 5</p>
+  <h2>Cyber Security: لو همّك الحماية</h2>
+  <p class="en">cyber security · protection &amp; threat analysis</p>
+  <p class="lede">الفيديو بيربطه باهتمامك بالحماية وتحليل التهديدات وتأمين الأنظمة والشبكات.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 176" role="img" aria-label="عناصر Cyber Security: الحماية، تحليل التهديدات، تأمين الأنظمة والشبكات">
+      <g class="a" style="animation-name:pop;animation-delay:.15s">
+        <rect x="212" y="16" width="172" height="66" rx="10" fill="#fbeae8" stroke="#e8b6b1" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="298" y="42">الحماية</text>
+        <text class="lbl-sm t-mid" x="298" y="64">Protection</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.35s">
+        <rect x="16" y="16" width="172" height="66" rx="10" fill="#fbeae8" stroke="#e8b6b1" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="102" y="42">تحليل التهديدات</text>
+        <text class="lbl-sm t-mid" x="102" y="64">Threat analysis</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.55s">
+        <rect class="box" x="60" y="98" width="280" height="52" rx="10"/>
+        <text class="lbl-ar t-mid" x="200" y="118">تأمين الأنظمة والشبكات</text>
+        <text class="lbl-sm t-mid" x="200" y="138">Securing systems &amp; networks</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.75s">
+        <text class="lbl-sm t-mid" x="200" y="170" style="fill:#0f766e">مبني على نفس الشبكة والأنظمة اللي قبلها</text>
+      </g>
+    </svg>
+    <figcaption>الأمان مش بديل للشبكة والسيرفرات. هو طبقة فوقهم، فمحتاج تفهمهم الأول.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>زي أمن العمارة: بيمشي يفتش على الباب المفتوح والشباك المكسور، مش بيقف على البوابة بس.</span></div>
+</section>
+
+<!-- ============ 7 · Cloud ============ -->
+<section class="slide" data-slide="7">
+  <p class="kicker">مسار 5 من 5</p>
+  <h2>Cloud Computing: السيرفر من غير ما تشتريه</h2>
+  <p class="en">cloud computing · azure &amp; aws</p>
+  <p class="lede">الفيديو بيقول إنه متعلق بتشغيل وإدارة الخدمات والسيرفرات على منصات زي Azure و AWS.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 190" role="img" aria-label="Cloud Computing: Azure و AWS، وإدارة السيرفرات والخدمات على منصات">
+      <g class="a" style="animation-name:pop;animation-delay:.15s">
+        <rect x="212" y="20" width="172" height="54" rx="10" fill="#eceefb" stroke="#b9bef0" stroke-width="1.4"/>
+        <text class="mono t-mid" x="298" y="52" style="font-size:14px;font-weight:700;fill:#3b4cca">Azure</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.35s">
+        <rect x="16" y="20" width="172" height="54" rx="10" fill="#eceefb" stroke="#b9bef0" stroke-width="1.4"/>
+        <text class="mono t-mid" x="102" y="52" style="font-size:14px;font-weight:700;fill:#3b4cca">AWS</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.55s">
+        <path class="link-dash" d="M298 74 V96"/>
+        <path class="link-dash" d="M102 74 V96"/>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.65s">
+        <rect class="box" x="70" y="96" width="260" height="44" rx="10"/>
+        <text class="lbl-ar t-mid" x="200" y="118">تشغيل وإدارة السيرفرات والخدمات</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.85s">
+        <text class="lbl-sm t-mid" x="200" y="164">نفس السيرفر، بس على منصة الشركة مش في أوضتك</text>
+      </g>
+    </svg>
+    <figcaption>Azure و AWS هما أشهر منصتين، والفيديو بيسمّيهم بالاسم.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>زي ما تأجّر شقة جاهزة بدل ما تبني عمارة: بتدفع على اللي بتستخدمه، والبنية التحتية مش شغلك.</span></div>
+  <details class="gloss">
+    <summary>المصطلحات</summary>
+    <dl>
+      <dt>Azure</dt><dd>منصة السحابة بتاعة Microsoft.</dd>
+      <dt>AWS</dt><dd>Amazon Web Services، منصة السحابة بتاعة Amazon.</dd>
+    </dl>
+  </details>
+</section>
+<!-- ============ 8 · الخريطة ============ -->
+<section class="slide" data-slide="8">
+  <p class="kicker">الخريطة كاملة</p>
+  <h2>الخمس مسارات في شاشة واحدة</h2>
+  <p class="en">the five paths side by side</p>
+  <p class="lede">لو هتفتكر حاجة واحدة من الفيديو، خليها الجدول ده: كل مسار وطبيعة شغله.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 300" role="img" aria-label="جدول: المسار وطبيعة شغله">
+      <g class="a" style="animation-name:fade;animation-delay:.1s">
+        <text class="lbl-sm t-mid" x="300" y="14" style="font-weight:700">المسار</text>
+        <text class="lbl-sm t-mid" x="120" y="14" style="font-weight:700">شغله إيه</text>
+        <line x1="16" y1="24" x2="384" y2="24" stroke="#e3e4e8" stroke-width="1.4"/>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.25s">
+        <rect x="16" y="32" width="368" height="46" rx="8" fill="#f7f6f3" stroke="#e3e4e8" stroke-width="1.2"/>
+        <text class="lbl-ar t-mid" x="300" y="55">Help Desk</text>
+        <text class="lbl-sm t-mid" x="120" y="55">مشاكل المستخدمين والويندوز والطابعات</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.4s">
+        <rect x="16" y="84" width="368" height="46" rx="8" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.2"/>
+        <text class="lbl-ar t-mid" x="300" y="107">Network Engineer</text>
+        <text class="lbl-sm t-mid" x="120" y="107">Switching و Routing و VLANs</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.55s">
+        <rect x="16" y="136" width="368" height="46" rx="8" fill="#eceefb" stroke="#b9bef0" stroke-width="1.2"/>
+        <text class="lbl-ar t-mid" x="300" y="159">System Administrator</text>
+        <text class="lbl-sm t-mid" x="120" y="159">سيرفرات ومستخدمين وصلاحيات و AD</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.7s">
+        <rect x="16" y="188" width="368" height="46" rx="8" fill="#fbeae8" stroke="#e8b6b1" stroke-width="1.2"/>
+        <text class="lbl-ar t-mid" x="300" y="211">Cyber Security</text>
+        <text class="lbl-sm t-mid" x="120" y="211">حماية وتحليل تهديدات وتأمين أنظمة</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.85s">
+        <rect x="16" y="240" width="368" height="46" rx="8" fill="#fbf0e0" stroke="#e6cba0" stroke-width="1.2"/>
+        <text class="lbl-ar t-mid" x="300" y="263">Cloud Computing</text>
+        <text class="lbl-sm t-mid" x="120" y="263">سيرفرات وخدمات على Azure و AWS</text>
+      </g>
+    </svg>
+    <figcaption>لاحظ إن Help Desk لوحده بيلمّ شوية من كل حاجة. ده اللي بيخليه بوابة.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>لو لسه مش عارف تختار: ابدأ من اللي بيلمّ أكبر قدر من الأساسيات، وهو Help Desk.</span></div>
+</section>
+
+<!-- ============ 9 · الرسالة ============ -->
+<section class="slide" data-slide="9">
+  <p class="kicker">الرسالة</p>
+  <h2>متتعلمش الخمسة مرة واحدة</h2>
+  <p class="en">start with the shared basics</p>
+  <p class="lede">آخر نصيحة في الفيديو: مش مطلوب تتعلم كل التخصصات دي في نفس الوقت. ابدأ بالأساسيات المشتركة، وبعدها اختار اللي يناسب اهتمامك وهدفك.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 200" role="img" aria-label="الأساسيات المشتركة أولاً ثم اختيار المسار">
+      <g class="a" style="animation-name:rise;animation-delay:.15s">
+        <rect x="90" y="10" width="220" height="46" rx="10" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.6"/>
+        <text class="lbl-ar t-mid" x="200" y="28">الأساسيات المشتركة</text>
+        <text class="mono-s t-mid" x="200" y="46">hardware · OS · networking</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.4s">
+        <path class="link-teal" d="M200 56 V80"/>
+        <path class="link-teal" d="M200 80 H340"/>
+        <path class="link-teal" d="M200 80 H60"/>
+        <path class="link-teal" d="M340 80 V96"/>
+        <path class="link-teal" d="M200 80 V96"/>
+        <path class="link-teal" d="M60 80 V96"/>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.55s">
+        <rect class="box" x="296" y="96" width="88" height="40" rx="8"/>
+        <text class="lbl-sm t-mid" x="340" y="116">مسارك</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.65s">
+        <rect class="box" x="156" y="96" width="88" height="40" rx="8"/>
+        <text class="lbl-sm t-mid" x="200" y="116">مسارك</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.75s">
+        <rect class="box" x="16" y="96" width="88" height="40" rx="8"/>
+        <text class="lbl-sm t-mid" x="60" y="116">مسارك</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.95s">
+        <text class="lbl-sm t-mid" x="200" y="168">الأساسيات واحدة للكل · الاختيار بعده</text>
+        <text class="lbl-sm t-mid" x="200" y="190">الفيديو نفسه بيسأل: انت شايف نفسك في أنهي مسار؟</text>
+      </g>
+    </svg>
+    <figcaption>الترتيب ده هو نفس فكرة Roadmap 1: الأساسيات الأول، والتخصص بعدين.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>لو اخترت مسار وطلع مش مناسب، الأساسيات مش بتضيع. هي اللي بتنقلك للتاني.</span></div>
+</section>
+
+<!-- ============ 10 · اختبر نفسك ============ -->
+<section class="slide" data-slide="10">
+  <p class="kicker">اختبر نفسك</p>
+  <h2>7 أسئلة على اللي شفته</h2>
+  <p class="en">self-check</p>
+  <p class="lede">كل سؤال ليه إجابة واحدة صح. أول ما تختار، هتعرف صح ولا غلط وليه.</p>
+  <div class="quiz" id="quiz">
+    <div class="q" data-answer="1" data-why="الفيديو بيقول إن Help Desk مناسب جدًا كنقطة بداية، لأنه بيخليك تتعامل مع مشاكل المستخدمين على الأرض من أول يوم.">
+      <p class="q-text"><span class="q-num">1</span><span>أنهي مسار الفيديو بيوصفه كنقطة بداية مناسبة؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">Cloud Computing</button>
+        <button class="opt" type="button">IT Help Desk</button>
+        <button class="opt" type="button">Cyber Security</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="الفيديو بيسمّي الأربعة دول بالاسم في مسار Network Engineer، وربطه بإنك تكون بتحب الشبكات والـinfrastructure.">
+      <p class="q-text"><span class="q-num">2</span><span>الـNetwork Engineer بيدرس إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">الطابعات والبرامج</button>
+        <button class="opt" type="button">Azure و AWS</button>
+        <button class="opt" type="button">Switching و Routing و VLANs و Subnetting</button>
+      </div>
+    </div>
+    <div class="q" data-answer="0" data-why="الـGroup Policy اتذكرت مع الـActive Directory والصلاحيات في مسار System Administrator، لأنها أداة إدارة قواعد المستخدمين والأجهزة.">
+      <p class="q-text"><span class="q-num">3</span><span>الـGroup Policy بتخص أنهي مسار؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">System Administrator</button>
+        <button class="opt" type="button">IT Help Desk</button>
+        <button class="opt" type="button">Network Engineer</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1" data-why="الفيديو بيوصف Cyber Security بالحماية وتحليل التهديدات وتأمين الأنظمة والشبكات، وبيقول إنه مناسب لو ده اللي يهمك.">
+      <p class="q-text"><span class="q-num">4</span><span>Cyber Security بيهتم بإيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">توزيع الأجهزة على الموظفين</button>
+        <button class="opt" type="button">الحماية وتحليل التهديدات وتأمين الأنظمة والشبكات</button>
+        <button class="opt" type="button">تجهيز الـCV</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="الفيديو سمّى المنصتين دول بالاسم كمثال على تشغيل وإدارة الخدمات والسيرفرات على السحابة.">
+      <p class="q-text"><span class="q-num">5</span><span>المنصتين اللي الفيديو بيسمّيهم في مسار Cloud إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">Windows و Linux</button>
+        <button class="opt" type="button">Cisco و Juniper</button>
+        <button class="opt" type="button">Azure و AWS</button>
+      </div>
+    </div>
+    <div class="q" data-answer="0" data-why="ده نص كلام الفيديو: مش مطلوب تتعلم كل التخصصات مرة واحدة. ابدأ بالأساسيات المشتركة وبعدها اختار اللي يناسب اهتمامك وهدفك.">
+      <p class="q-text"><span class="q-num">6</span><span>النصيحة الأخيرة في الفيديو إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">ابدأ بالأساسيات المشتركة، وبعدها اختار مسارك</button>
+        <button class="opt" type="button">اتعلم الخمس مسارات بالتوازي</button>
+        <button class="opt" type="button">ابدأ بالشهادات قبل الأساسيات</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1" data-why="الفيديو بيربط مسار Network Engineer بإنك تكون بتحب الشبكات والـinfrastructure، وده اللي بيخليه الاختيار المنطقي لو ده ميلك.">
+      <p class="q-text"><span class="q-num">7</span><span>لو بتحب الشبكات والـinfrastructure، المسار الأقرب إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">Cyber Security</button>
+        <button class="opt" type="button">Network Engineer</button>
+        <button class="opt" type="button">Cloud Computing</button>
+      </div>
+    </div>
+    <p class="score" id="score" role="status">جاوبت 0 من 7، وصح 0.</p>
+    <button class="replay" type="button" id="reset">↻ جرّب من الأول</button>
+  </div>
+  <div class="take"><span class="dot"></span><span>المصدر: فيديو محمود عبدالوهاب، «قبل ما تذاكر IT: اعرف مسارات المجال الـ5 الأول (Roadmap 2)» (1:26). الملخص من النص الكامل للفيديو.</span></div>
+  <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="../index.html">← كل ملخصات القناة</a>
+</section>
+  </main>
+  <nav class="nav">
+    <button class="btn" id="prev" type="button">السابق</button>
+    <button class="btn primary" id="next" type="button">التالي</button>
+  </nav>
+</div>
+<script>
+(function(){
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  var count = document.getElementById('count');
+  var bar = document.getElementById('bar');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var TOTAL = document.querySelectorAll('.q').length;
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, k){
+      s.classList.toggle('active', k === i);
+      s.classList.remove('go');
+    });
+    var s = slides[i];
+    void s.offsetWidth;
+    s.classList.add('go');
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    window.scrollTo(0, 0);
+    try { if (history.replaceState) history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  function replay(){
+    var s = slides[i];
+    s.classList.remove('go');
+    void s.offsetWidth;
+    s.classList.add('go');
+  }
+  prev.addEventListener('click', function(){ show(i - 1); });
+  next.addEventListener('click', function(){ show(i + 1); });
+  [].slice.call(document.querySelectorAll('[data-replay]')).forEach(function(b){
+    b.addEventListener('click', replay);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft' || e.key === 'PageDown') { show(i + 1); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageUp') { show(i - 1); }
+    else if (e.key === ' ') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'r' || e.key === 'R') { replay(); }
+  });
+  var sx = 0, sy = 0;
+  document.addEventListener('touchstart', function(e){
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive: true});
+  document.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 55) { show(dx < 0 ? i + 1 : i - 1); }
+  }, {passive: true});
+
+  var answered = 0, correct = 0;
+  var score = document.getElementById('score');
+  [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+    var ans = parseInt(q.getAttribute('data-answer'), 10);
+    var why = q.getAttribute('data-why');
+    var opts = [].slice.call(q.querySelectorAll('.opt'));
+    var done = false;
+    opts.forEach(function(btn, k){
+      btn.addEventListener('click', function(){
+        if (done) return;
+        done = true;
+        opts.forEach(function(o, j){
+          o.disabled = true;
+          if (j === ans) o.classList.add('right');
+          if (j === k && k !== ans) o.classList.add('wrong');
+        });
+        var note = document.createElement('p');
+        note.className = 'why ' + (k === ans ? 'ok' : 'no');
+        note.textContent = (k === ans ? 'صح. ' : 'مش صح. ') + why;
+        q.appendChild(note);
+        answered++;
+        if (k === ans) correct++;
+        score.textContent = 'جاوبت ' + answered + ' من ' + TOTAL + '، وصح ' + correct + '.';
+      });
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    answered = 0; correct = 0;
+    score.textContent = 'جاوبت 0 من ' + TOTAL + '، وصح 0.';
+    [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+      [].slice.call(q.querySelectorAll('.opt')).forEach(function(o){
+        o.disabled = false; o.classList.remove('right', 'wrong');
+      });
+      var w = q.querySelector('.why');
+      if (w) w.parentNode.removeChild(w);
+    });
+    replay();
+  });
+
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  show(isFinite(start) && start > 0 ? start - 1 : 0);
+})();
+</script>
+<script>window.SERIES_ID='ch';</script>
+<script src="https://omar3337x.github.io/summaries/deck-extras.js" defer></script>
+</body>
+</html>
