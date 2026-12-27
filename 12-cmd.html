@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>المحاضرة 5 · CMD وPowerShell · شرح مصوّر</title>
+<title>المحاضرة 5 · CMD، PowerShell    · شرح مصوّر</title>
 <style>
 :root{
   --ink:#14161a; --muted:#6c7480; --line:#e3e4e8; --soft:#f7f6f3; --card:#fff;
@@ -120,14 +120,14 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 <meta property="og:url" content="https://omar3337x.github.io/mahmoud-abdulwahhab-summaries/summaries/12-cmd.html">
 <meta property="og:image" content="https://omar3337x.github.io/mahmoud-abdulwahhab-summaries/summaries/shot-cmd-ps.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://omar3337x.github.io/summaries/deck-extras.css?v=9">
+<link rel="stylesheet" href="https://omar3337x.github.io/summaries/deck-extras.css?v=10">
 </head>
 <body>
 <a class="homefab" href="https://omar3337x.github.io/summaries/">⌂ الرئيسية</a>
 <div class="app">
   <header class="top">
     <div class="top-row">
-      <span class="brand">IT Career Course · المحاضرة 5 · شرح مصوّر من فيديو محمود عبدالوهاب</span>
+      <span class="brand"><bdi dir="ltr">IT Career Course</bdi>    · المحاضرة 5 · شرح مصوّر من فيديو محمود عبدالوهاب</span>
       <span class="count" id="count">1 / 8</span>
     </div>
     <div class="track"><div class="bar" id="bar"></div></div>
@@ -137,9 +137,9 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 <section class="slide" data-slide="1">
   <p class="kicker n">المحاضرة 5 · الأوامر</p>
   <h2>«النت مش شغال» — وأمر واحد يجاوبك</h2>
-  <p class="en">one command instead of guessing</p>
+  <p class="en"><bdi dir="ltr">one command instead of guessing</bdi></p>
   <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=oih3OtjbC7w" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/@mahmoudabdulwahhab" target="_blank" rel="noopener">قناة محمود عبدالوهاب</a></p>
-  <p class="lede">موظف بيقولك النت واقف. بدل ما تدور في إعدادات ويندوز واحد واحد، تفتح CMD وتشغّل أمر واحد تشوف بيه هل الجهاز واخد IP أصلاً. ولو عايز اسم الجهاز أو تختبر سيرفر معين، في أوامر بتخلص في ثواني.</p>
+  <p class="lede">موظف بيقولك النت واقف. بدل ما تدور في إعدادات ويندوز واحد واحد، تفتح <bdi dir="ltr">CMD</bdi>    وتشغّل أمر واحد تشوف بيه هل الجهاز واخد <bdi dir="ltr">IP</bdi>    أصلاً. ولو عايز اسم الجهاز أو تختبر سيرفر معين، في أوامر بتخلص في ثواني.</p>
   <figure>
     <svg viewBox="0 0 400 175" role="img" aria-label="من التخمين للأمر">
       <g class="a" style="animation-name:rise;animation-delay:.08s">
@@ -149,12 +149,12 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.24s">
         <rect class="box" x="15" y="8" width="180" height="58" rx="8" fill="#e6f2f0" stroke="#9dcfc8"/>
-        <text class="mono t-mid" x="105" y="32">ipconfig</text>
+        <text class="mono t-mid" x="105" y="32"><tspan unicode-bidi="isolate" direction="ltr">ipconfig</tspan></text>
         <text class="lbl-sm t-mid" x="105" y="52">إجابة في ثانية</text>
       </g>
       <g class="a" style="animation-name:fade;animation-delay:.48s">
-        <text class="lbl-sm t-mid" x="200" y="100" style="fill:#0f766e">الـCommand Line مش موضوع متقدم — دي أسرع أداة تشخيص في إيدك</text>
-        <text class="mono-s t-mid" x="200" y="130">CMD · PowerShell</text>
+        <text class="lbl-sm t-mid" x="200" y="100" style="fill:#0f766e">الـ<tspan unicode-bidi="isolate" direction="ltr">Command Line</tspan> مش موضوع متقدم — دي أسرع أداة تشخيص في إيدك</text>
+        <text class="mono-s t-mid" x="200" y="130"><tspan unicode-bidi="isolate" direction="ltr">CMD</tspan> · <tspan unicode-bidi="isolate" direction="ltr">PowerShell</tspan></text>
       </g>
     </svg>
   </figure>
@@ -162,9 +162,9 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 </section>
 <section class="slide" data-slide="2">
   <p class="kicker">الأساس</p>
-  <h2>CMD وPowerShell: مش نفس الحاجة</h2>
-  <p class="en">text vs objects</p>
-  <p class="lede">CMD أداة ويندوز التقليدية لتنفيذ أوامر وإدارة مهام. PowerShell أحدث وأقوى، وبيقدّم قدرات إدارة وأتمتة، وبيستخدم كائنات (objects) مش نص بس.</p>
+  <h2><bdi dir="ltr">CMD</bdi>، <bdi dir="ltr">PowerShell:</bdi>    مش نفس الحاجة</h2>
+  <p class="en"><bdi dir="ltr">text vs objects</bdi></p>
+  <p class="lede"><bdi dir="ltr">CMD</bdi>    أداة ويندوز التقليدية لتنفيذ أوامر وإدارة مهام. <bdi dir="ltr">PowerShell</bdi>    أحدث وأقوى، وبيقدّم قدرات إدارة وأتمتة، وبيستخدم كائنات <bdi dir="ltr">(objects)</bdi>    مش نص بس.</p>
   <figure class="frame">
     <div class="shot">
       <img src="shot-cmd-ps.jpg" alt="لقطة من الفيديو: CMD فيه ipconfig جنب PowerShell فيه Get-Service">
@@ -176,133 +176,133 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
     </div>
     <figcaption>المقارنة زي ما ظهرت في الفيديو: نفس المهمة، أمر مختلف. <a href="https://www.youtube.com/watch?v=oih3OtjbC7w&amp;t=60" target="_blank" rel="noopener">شوف الجزء ده (1:00)</a></figcaption>
   </figure>
-  <div class="take"><span class="dot"></span><span>تفتحهم من Start أو Windows + R، وللأوامر الإدارية «Run as administrator» — بس مش كل أمر محتاج صلاحيات مدير.</span></div>
+  <div class="take"><span class="dot"></span><span>تفتحهم من <bdi dir="ltr">Start</bdi>    أو <bdi dir="ltr">Windows + R</bdi>، وللأوامر الإدارية <bdi dir="ltr">«Run as administrator</bdi>» — بس مش كل أمر محتاج صلاحيات مدير.</span></div>
 </section>
 <section class="slide" data-slide="3">
   <p class="kicker">أوامر الشبكة 1</p>
-  <h2>hostname · ipconfig · ping · tracert</h2>
-  <p class="en">the four you use daily</p>
+  <h2><bdi dir="ltr">hostname</bdi>    · <bdi dir="ltr">ipconfig</bdi>    · <bdi dir="ltr">ping</bdi>    · <bdi dir="ltr">tracert</bdi></h2>
+  <p class="en"><bdi dir="ltr">the four you use daily</bdi></p>
   <p class="lede">أربعة أوامر بتغطي أغلب تذاكر الشبكة في أول شغل: اسم الجهاز، إعدادات الشبكة، اختبار الاتصال، ومسار الوصول.</p>
   <figure>
     <svg viewBox="0 0 400 205" role="img" aria-label="أربعة أوامر شبكة">
       <g class="a" style="animation-name:rise;animation-delay:.06s">
         <rect class="box" x="14" y="6" width="372" height="40" rx="8"/>
-        <text class="mono t-mid" x="200" y="24">hostname</text>
+        <text class="mono t-mid" x="200" y="24"><tspan unicode-bidi="isolate" direction="ltr">hostname</tspan></text>
         <text class="lbl-sm t-mid" x="200" y="40" style="fill:#6c7480">اسم الجهاز — مهم لما عندك أجهزة كتير</text>
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.18s">
         <rect class="box" x="14" y="52" width="372" height="40" rx="8"/>
-        <text class="mono t-mid" x="200" y="70">ipconfig /all</text>
-        <text class="lbl-sm t-mid" x="200" y="86" style="fill:#6c7480">IP · Subnet · Gateway · DNS · MAC</text>
+        <text class="mono t-mid" x="200" y="70"><tspan unicode-bidi="isolate" direction="ltr">ipconfig /all</tspan></text>
+        <text class="lbl-sm t-mid" x="200" y="86" style="fill:#6c7480"><tspan unicode-bidi="isolate" direction="ltr">IP</tspan> · <tspan unicode-bidi="isolate" direction="ltr">Subnet</tspan> · <tspan unicode-bidi="isolate" direction="ltr">Gateway</tspan> · <tspan unicode-bidi="isolate" direction="ltr">DNS</tspan> · <tspan unicode-bidi="isolate" direction="ltr">MAC</tspan></text>
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.3s">
         <rect class="box" x="14" y="98" width="372" height="40" rx="8"/>
-        <text class="mono t-mid" x="200" y="116">ping 8.8.8.8 · ping google.com</text>
-        <text class="lbl-sm t-mid" x="200" y="132" style="fill:#6c7480">اختبار اتصال بعنوان IP أو باسم دومين</text>
+        <text class="mono t-mid" x="200" y="116"><tspan unicode-bidi="isolate" direction="ltr">ping 8.8.8.8</tspan> · <tspan unicode-bidi="isolate" direction="ltr">ping google.com</tspan></text>
+        <text class="lbl-sm t-mid" x="200" y="132" style="fill:#6c7480">اختبار اتصال بعنوان <tspan unicode-bidi="isolate" direction="ltr">IP</tspan> أو باسم دومين</text>
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.42s">
         <rect class="box" x="14" y="144" width="372" height="40" rx="8"/>
-        <text class="mono t-mid" x="200" y="162">tracert google.com</text>
+        <text class="mono t-mid" x="200" y="162"><tspan unicode-bidi="isolate" direction="ltr">tracert google.com</tspan></text>
         <text class="lbl-sm t-mid" x="200" y="178" style="fill:#6c7480">مسار البيانات لحد الهدف</text>
       </g>
     </svg>
   </figure>
-  <div class="take"><span class="dot"></span><span>بيشتغل بالـIP ومش بيشتغل بالاسم؟ دي إشارة لمشكلة DNS — بس كمّل تشخيصك قبل ما تحكم.</span></div>
+  <div class="take"><span class="dot"></span><span>بيشتغل بالـ<bdi dir="ltr">IP</bdi>    ومش بيشتغل بالاسم؟ دي إشارة لمشكلة <bdi dir="ltr">DNS —</bdi>    بس كمّل تشخيصك قبل ما تحكم.</span></div>
 </section>
 <section class="slide" data-slide="4">
   <p class="kicker">أوامر الشبكة 2</p>
-  <h2>arp · flushdns · netstat</h2>
-  <p class="en">cache and connections</p>
-  <p class="lede">تلات أوامر بتكشف اللي حاصل تحت السطح: عناوين معروفة، كاش DNS قديم، واتصالات وبورتات مفتوحة.</p>
+  <h2><bdi dir="ltr">arp</bdi>    · <bdi dir="ltr">flushdns</bdi>    · <bdi dir="ltr">netstat</bdi></h2>
+  <p class="en"><bdi dir="ltr">cache and connections</bdi></p>
+  <p class="lede">تلات أوامر بتكشف اللي حاصل تحت السطح: عناوين معروفة، كاش <bdi dir="ltr">DNS</bdi>    قديم، واتصالات وبورتات مفتوحة.</p>
   <figure>
     <svg viewBox="0 0 400 190" role="img" aria-label="arp وflushdns وnetstat">
       <g class="a" style="animation-name:rise;animation-delay:.06s">
         <rect class="box" x="14" y="6" width="372" height="46" rx="8"/>
-        <text class="mono t-mid" x="200" y="26">arp -a</text>
-        <text class="lbl-sm t-mid" x="200" y="44" style="fill:#6c7480">عناوين IP والـMAC اللي الجهاز عارفها في الكاش</text>
+        <text class="mono t-mid" x="200" y="26"><tspan unicode-bidi="isolate" direction="ltr">arp -a</tspan></text>
+        <text class="lbl-sm t-mid" x="200" y="44" style="fill:#6c7480">عناوين <tspan unicode-bidi="isolate" direction="ltr">IP</tspan> والـ<tspan unicode-bidi="isolate" direction="ltr">MAC</tspan> اللي الجهاز عارفها في الكاش</text>
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.2s">
         <rect class="box" x="14" y="58" width="372" height="46" rx="8"/>
-        <text class="mono t-mid" x="200" y="78">ipconfig /flushdns</text>
-        <text class="lbl-sm t-mid" x="200" y="96" style="fill:#6c7480">يمسح كاش DNS — بيساعد بعد تغيير سجلات DNS</text>
+        <text class="mono t-mid" x="200" y="78"><tspan unicode-bidi="isolate" direction="ltr">ipconfig /flushdns</tspan></text>
+        <text class="lbl-sm t-mid" x="200" y="96" style="fill:#6c7480">يمسح كاش <tspan unicode-bidi="isolate" direction="ltr">DNS —</tspan> بيساعد بعد تغيير سجلات <tspan unicode-bidi="isolate" direction="ltr">DNS</tspan></text>
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.34s">
         <rect class="box" x="14" y="110" width="372" height="46" rx="8"/>
-        <text class="mono t-mid" x="200" y="130">netstat -ano</text>
-        <text class="lbl-sm t-mid" x="200" y="148" style="fill:#6c7480">الاتصالات والبورتات المستخدمة + رقم العملية (PID)</text>
+        <text class="mono t-mid" x="200" y="130"><tspan unicode-bidi="isolate" direction="ltr">netstat -ano</tspan></text>
+        <text class="lbl-sm t-mid" x="200" y="148" style="fill:#6c7480">الاتصالات والبورتات المستخدمة + رقم العملية <tspan unicode-bidi="isolate" direction="ltr">(PID)</tspan></text>
       </g>
       <g class="a" style="animation-name:fade;animation-delay:.5s">
         <text class="lbl-sm t-mid" x="200" y="176" style="fill:#0f766e">ده اللي بيربط «الجهاز بطيء» بعملية معينة واخدة بورت</text>
       </g>
     </svg>
   </figure>
-  <div class="take"><span class="dot"></span><span>موقع بيفتح عند ناس ومش عندك؟ flushdns أسرع تجربة قبل أي حاجة تانية.</span></div>
+  <div class="take"><span class="dot"></span><span>موقع بيفتح عند ناس ومش عندك؟ <bdi dir="ltr">flushdns</bdi>    أسرع تجربة قبل أي حاجة تانية.</span></div>
 </section>
 <section class="slide" data-slide="5">
   <p class="kicker">مش شبكة بس</p>
   <h2>أوامر الملفات والمجلدات</h2>
-  <p class="en">files from the command line</p>
-  <p class="lede">CMD بيشتغل مع الملفات كمان: تعرض، تتنقل، تعمل مجلد أو ملف، تنقل، وتمسح.</p>
+  <p class="en"><bdi dir="ltr">files from the command line</bdi></p>
+  <p class="lede"><bdi dir="ltr">CMD</bdi>    بيشتغل مع الملفات كمان: تعرض، تتنقل، تعمل مجلد أو ملف، تنقل، وتمسح.</p>
   <figure>
     <svg viewBox="0 0 400 215" role="img" aria-label="أوامر الملفات">
       <g class="a" style="animation-name:rise;animation-delay:.05s">
         <rect class="box" x="205" y="6" width="180" height="34" rx="7"/>
-        <text class="mono t-mid" x="295" y="27">dir</text>
+        <text class="mono t-mid" x="295" y="27"><tspan unicode-bidi="isolate" direction="ltr">dir</tspan></text>
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.13s">
         <rect class="box" x="15" y="6" width="180" height="34" rx="7"/>
-        <text class="mono t-mid" x="105" y="27">cd C:\Users</text>
+        <text class="mono t-mid" x="105" y="27"><tspan unicode-bidi="isolate" direction="ltr">cd C:</tspan>\<tspan unicode-bidi="isolate" direction="ltr">Users</tspan></text>
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.21s">
         <rect class="box" x="205" y="46" width="180" height="34" rx="7"/>
-        <text class="mono t-mid" x="295" y="67">mkdir IT</text>
+        <text class="mono t-mid" x="295" y="67"><tspan unicode-bidi="isolate" direction="ltr">mkdir IT</tspan></text>
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.29s">
         <rect class="box" x="15" y="46" width="180" height="34" rx="7"/>
-        <text class="mono t-mid" x="105" y="67">type nul test.txt</text>
+        <text class="mono t-mid" x="105" y="67"><tspan unicode-bidi="isolate" direction="ltr">type nul test.txt</tspan></text>
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.37s">
         <rect class="box" x="205" y="86" width="180" height="34" rx="7"/>
-        <text class="mono t-mid" x="295" y="107">copy</text>
+        <text class="mono t-mid" x="295" y="107"><tspan unicode-bidi="isolate" direction="ltr">copy</tspan></text>
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.45s">
         <rect class="box" x="15" y="86" width="180" height="34" rx="7" fill="#fbeae8" stroke="#e8b4ae"/>
-        <text class="mono t-mid" x="105" y="107">del</text>
+        <text class="mono t-mid" x="105" y="107"><tspan unicode-bidi="isolate" direction="ltr">del</tspan></text>
       </g>
       <g class="a" style="animation-name:fade;animation-delay:.6s">
-        <text class="lbl-sm t-mid" x="200" y="146" style="fill:#b3261e">del بيمسح على طول — اتأكد من المسار قبل ما تكتبه</text>
-        <text class="lbl-sm t-mid" x="200" y="174" style="fill:#6c7480">dir = اعرض · cd = اتنقل · mkdir = اعمل مجلد · copy = انسخ</text>
+        <text class="lbl-sm t-mid" x="200" y="146" style="fill:#b3261e"><tspan unicode-bidi="isolate" direction="ltr">del</tspan> بيمسح على طول — اتأكد من المسار قبل ما تكتبه</text>
+        <text class="lbl-sm t-mid" x="200" y="174" style="fill:#6c7480"><tspan unicode-bidi="isolate" direction="ltr">dir =</tspan> اعرض · <tspan unicode-bidi="isolate" direction="ltr">cd =</tspan> اتنقل · <tspan unicode-bidi="isolate" direction="ltr">mkdir =</tspan> اعمل مجلد · <tspan unicode-bidi="isolate" direction="ltr">copy =</tspan> انسخ</text>
       </g>
     </svg>
   </figure>
-  <div class="take"><span class="dot"></span><span>أمر واحد غلط في del ممكن يمسح ملف مهم — راجع المسار مرتين.</span></div>
+  <div class="take"><span class="dot"></span><span>أمر واحد غلط في <bdi dir="ltr">del</bdi>    ممكن يمسح ملف مهم — راجع المسار مرتين.</span></div>
 </section>
 <section class="slide" data-slide="6">
-  <p class="kicker">PowerShell</p>
-  <h2>أوامر بالكائنات، والـPipe</h2>
-  <p class="en">objects and pipes</p>
-  <p class="lede">PowerShell بيشتغل بالكائنات، وده اللي بيخليك تفلتر وتتعامل مع النتائج بذكاء. والـpipe بينقل نتيجة أمر لأمر تاني.</p>
+  <p class="kicker"><bdi dir="ltr">PowerShell</bdi></p>
+  <h2>أوامر بالكائنات، والـ<bdi dir="ltr">Pipe</bdi></h2>
+  <p class="en"><bdi dir="ltr">objects and pipes</bdi></p>
+  <p class="lede"><bdi dir="ltr">PowerShell</bdi>    بيشتغل بالكائنات، وده اللي بيخليك تفلتر وتتعامل مع النتائج بذكاء. والـ<bdi dir="ltr">pipe</bdi>    بينقل نتيجة أمر لأمر تاني.</p>
   <figure>
     <svg viewBox="0 0 400 215" role="img" aria-label="أوامر PowerShell والـpipe">
       <g class="a" style="animation-name:rise;animation-delay:.05s">
         <rect class="box" x="14" y="6" width="372" height="34" rx="7"/>
-        <text class="mono t-mid" x="200" y="27">Get-NetIPConfiguration</text>
+        <text class="mono t-mid" x="200" y="27"><tspan unicode-bidi="isolate" direction="ltr">Get-NetIPConfiguration</tspan></text>
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.14s">
         <rect class="box" x="14" y="46" width="372" height="34" rx="7"/>
-        <text class="mono t-mid" x="200" y="67">Test-Connection google.com</text>
+        <text class="mono t-mid" x="200" y="67"><tspan unicode-bidi="isolate" direction="ltr">Test-Connection google.com</tspan></text>
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.23s">
         <rect class="box" x="14" y="86" width="372" height="34" rx="7"/>
-        <text class="mono t-mid" x="200" y="107">Get-Service · Get-Process · Get-ComputerInfo</text>
+        <text class="mono t-mid" x="200" y="107"><tspan unicode-bidi="isolate" direction="ltr">Get-Service</tspan> · <tspan unicode-bidi="isolate" direction="ltr">Get-Process</tspan> · <tspan unicode-bidi="isolate" direction="ltr">Get-ComputerInfo</tspan></text>
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.32s">
         <rect class="box" x="14" y="126" width="372" height="34" rx="7" fill="#e6f2f0" stroke="#9dcfc8"/>
-        <text class="mono-s t-mid" x="200" y="147">Get-Service | Where-Object {$_.Status -eq 'Running'}</text>
+        <text class="mono-s t-mid" x="200" y="147"><tspan unicode-bidi="isolate" direction="ltr">Get-Service</tspan> | <tspan unicode-bidi="isolate" direction="ltr">Where-Object</tspan> {$_.<tspan unicode-bidi="isolate" direction="ltr">Status -eq 'Running'</tspan>}</text>
       </g>
       <g class="a" style="animation-name:fade;animation-delay:.5s">
-        <text class="lbl-sm t-mid" x="200" y="182" style="fill:#0f766e">الـpipe | بياخد نتيجة أمر ويوديها لأمر تاني يفلترها</text>
-        <text class="lbl-sm t-mid" x="200" y="204" style="fill:#6c7480">وGet-ComputerInfo بيعرض معلومات الجهاز والنظام</text>
+        <text class="lbl-sm t-mid" x="200" y="182" style="fill:#0f766e">الـ<tspan unicode-bidi="isolate" direction="ltr">pipe</tspan> | بياخد نتيجة أمر ويوديها لأمر تاني يفلترها</text>
+        <text class="lbl-sm t-mid" x="200" y="204" style="fill:#6c7480">و<tspan unicode-bidi="isolate" direction="ltr">Get-ComputerInfo</tspan> بيعرض معلومات الجهاز والنظام</text>
       </g>
     </svg>
   </figure>
@@ -310,79 +310,79 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 </section>
 <section class="slide" data-slide="7">
   <p class="kicker">نفس المهمة</p>
-  <h2>CMD وPowerShell جنب بعض</h2>
-  <p class="en">side by side</p>
+  <h2><bdi dir="ltr">CMD</bdi>، <bdi dir="ltr">PowerShell</bdi>    جنب بعض</h2>
+  <p class="en"><bdi dir="ltr">side by side</bdi></p>
   <p class="lede">نفس السؤال، أمرين مختلفين — وده أسرع طريقة تفتكر الاتنين.</p>
   <figure>
     <svg viewBox="0 0 400 200" role="img" aria-label="مقارنة أوامر CMD وPowerShell">
       <g class="a" style="animation-name:rise;animation-delay:.05s">
-        <text class="lbl-sm t-mid" x="295" y="18" style="fill:#6c7480">PowerShell</text>
-        <text class="lbl-sm t-mid" x="105" y="18" style="fill:#6c7480">CMD</text>
+        <text class="lbl-sm t-mid" x="295" y="18" style="fill:#6c7480"><tspan unicode-bidi="isolate" direction="ltr">PowerShell</tspan></text>
+        <text class="lbl-sm t-mid" x="105" y="18" style="fill:#6c7480"><tspan unicode-bidi="isolate" direction="ltr">CMD</tspan></text>
         <line class="link" x1="200" y1="24" x2="200" y2="188"/>
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.14s">
-        <text class="mono-s t-mid" x="105" y="48">ipconfig /all</text>
-        <text class="mono-s t-mid" x="295" y="48">Get-NetIPConfiguration</text>
+        <text class="mono-s t-mid" x="105" y="48"><tspan unicode-bidi="isolate" direction="ltr">ipconfig /all</tspan></text>
+        <text class="mono-s t-mid" x="295" y="48"><tspan unicode-bidi="isolate" direction="ltr">Get-NetIPConfiguration</tspan></text>
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.22s">
-        <text class="mono-s t-mid" x="105" y="76">ping google.com</text>
-        <text class="mono-s t-mid" x="295" y="76">Test-Connection google.com</text>
+        <text class="mono-s t-mid" x="105" y="76"><tspan unicode-bidi="isolate" direction="ltr">ping google.com</tspan></text>
+        <text class="mono-s t-mid" x="295" y="76"><tspan unicode-bidi="isolate" direction="ltr">Test-Connection google.com</tspan></text>
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.3s">
-        <text class="mono-s t-mid" x="105" y="104">hostname</text>
-        <text class="mono-s t-mid" x="295" y="104">hostname</text>
+        <text class="mono-s t-mid" x="105" y="104"><tspan unicode-bidi="isolate" direction="ltr">hostname</tspan></text>
+        <text class="mono-s t-mid" x="295" y="104"><tspan unicode-bidi="isolate" direction="ltr">hostname</tspan></text>
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.38s">
-        <text class="mono-s t-mid" x="105" y="132">netstat -ano</text>
-        <text class="mono-s t-mid" x="295" y="132">Get-Process</text>
+        <text class="mono-s t-mid" x="105" y="132"><tspan unicode-bidi="isolate" direction="ltr">netstat -ano</tspan></text>
+        <text class="mono-s t-mid" x="295" y="132"><tspan unicode-bidi="isolate" direction="ltr">Get-Process</tspan></text>
       </g>
       <g class="a" style="animation-name:fade;animation-delay:.52s">
-        <text class="lbl-sm t-mid" x="200" y="164" style="fill:#0f766e">CMD للتنفيذ المباشر البسيط · PowerShell للإدارة والأتمتة</text>
+        <text class="lbl-sm t-mid" x="200" y="164" style="fill:#0f766e"><tspan unicode-bidi="isolate" direction="ltr">CMD</tspan> للتنفيذ المباشر البسيط · <tspan unicode-bidi="isolate" direction="ltr">PowerShell</tspan> للإدارة والأتمتة</text>
         <text class="lbl-sm t-mid" x="200" y="188" style="fill:#6c7480">واجب المحاضرة: نفّذ الاتنين على جهازك واقرا النتيجة</text>
       </g>
     </svg>
   </figure>
-  <div class="take"><span class="dot"></span><span>ابدأ من CMD في التشخيص السريع، واتعلم PowerShell لأنه الأساس في إدارة السيرفرات.</span></div>
+  <div class="take"><span class="dot"></span><span>ابدأ من <bdi dir="ltr">CMD</bdi>    في التشخيص السريع، واتعلم <bdi dir="ltr">PowerShell</bdi>    لأنه الأساس في إدارة السيرفرات.</span></div>
 </section>
 <section class="slide" data-slide="8">
   <p class="kicker">اختبر نفسك</p>
   <h2>ستة أسئلة على المحاضرة</h2>
-  <p class="en">check yourself</p>
+  <p class="en"><bdi dir="ltr">check yourself</bdi></p>
   <div class="quiz" id="quiz">
     <div class="q" data-answer="1" data-why="الفيديو بيقول إن ipconfig /all بيعرض تفاصيل أكتر: عنوان IP والـsubnet mask والـdefault gateway وسيرفرات DNS والـMAC address.">
-      <p class="q-text"><span class="q-num">1</span><span>ipconfig /all بيعرض إيه؟</span></p>
+      <p class="q-text"><span class="q-num">1</span><span><bdi dir="ltr">ipconfig /all</bdi>    بيعرض إيه؟</span></p>
       <div class="opts">
         <button class="opt" type="button">اسم الجهاز بس</button>
-        <button class="opt" type="button">IP وSubnet وGateway وDNS وMAC</button>
+        <button class="opt" type="button"><bdi dir="ltr">IP</bdi>، <bdi dir="ltr">Subnet</bdi>، <bdi dir="ltr">Gateway</bdi>، <bdi dir="ltr">DNS</bdi>، <bdi dir="ltr">MAC</bdi></button>
         <button class="opt" type="button">البرامج المثبتة</button>
       </div>
     </div>
     <div class="q" data-answer="2" data-why="الفيديو بيقول: لو الاتصال شغال بالـIP ومش شغال بالاسم، ممكن تكون مشكلة DNS — بس لازم تكمّل التشخيص قبل ما تحكم.">
-      <p class="q-text"><span class="q-num">2</span><span>ping بالـIP شغال، وبالاسم مش شغال — المؤشر الأول على إيه؟</span></p>
+      <p class="q-text"><span class="q-num">2</span><span><bdi dir="ltr">ping</bdi>    بالـ<bdi dir="ltr">IP</bdi>    شغال، وبالاسم مش شغال — المؤشر الأول على إيه؟</span></p>
       <div class="opts">
         <button class="opt" type="button">الكابل مقطوع</button>
         <button class="opt" type="button">الرام بايظة</button>
-        <button class="opt" type="button">مشكلة DNS محتملة</button>
+        <button class="opt" type="button">مشكلة <bdi dir="ltr">DNS</bdi>    محتملة</button>
       </div>
     </div>
     <div class="q" data-answer="0" data-why="الفيديو بيقول إن tracert بيوريك المسار اللي البيانات بتاخده لحد الهدف.">
-      <p class="q-text"><span class="q-num">3</span><span>tracert بيعمل إيه؟</span></p>
+      <p class="q-text"><span class="q-num">3</span><span><bdi dir="ltr">tracert</bdi>    بيعمل إيه؟</span></p>
       <div class="opts">
         <button class="opt" type="button">بيوريك مسار البيانات لحد الهدف</button>
-        <button class="opt" type="button">بيمسح كاش DNS</button>
+        <button class="opt" type="button">بيمسح كاش <bdi dir="ltr">DNS</bdi></button>
         <button class="opt" type="button">بيعمل مجلد جديد</button>
       </div>
     </div>
     <div class="q" data-answer="1" data-why="الفيديو بيقول إن netstat -ano بيعرض الاتصالات والبورتات المستخدمة مع رقم العملية (PID) المرتبطة بكل اتصال.">
-      <p class="q-text"><span class="q-num">4</span><span>netstat -ano بيفيد في إيه؟</span></p>
+      <p class="q-text"><span class="q-num">4</span><span><bdi dir="ltr">netstat -ano</bdi>    بيفيد في إيه؟</span></p>
       <div class="opts">
-        <button class="opt" type="button">بيغيّر عنوان IP</button>
+        <button class="opt" type="button">بيغيّر عنوان <bdi dir="ltr">IP</bdi></button>
         <button class="opt" type="button">بيعرض الاتصالات والبورتات ورقم العملية</button>
         <button class="opt" type="button">بيعمل نسخة احتياطية</button>
       </div>
     </div>
     <div class="q" data-answer="2" data-why="الفيديو بيقول إن PowerShell بيستخدم كائنات مش نص بس، وده اللي بيسمح بفلترة النتائج وأتمتة المهام، والـpipe بينقل النتيجة من أمر لأمر.">
-      <p class="q-text"><span class="q-num">5</span><span>إيه اللي بيميّز PowerShell عن CMD؟</span></p>
+      <p class="q-text"><span class="q-num">5</span><span>إيه اللي بيميّز <bdi dir="ltr">PowerShell</bdi>    عن <bdi dir="ltr">CMD</bdi>؟</span></p>
       <div class="opts">
         <button class="opt" type="button">بيشتغل على لينكس بس</button>
         <button class="opt" type="button">أوامره أطول وبس</button>
@@ -390,9 +390,9 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
       </div>
     </div>
     <div class="q" data-answer="0" data-why="الفيديو بيقول إن flushdns بيمسح سجل كاش DNS المحلي، وده بيساعد في مشاكل فتح مواقع بعد تغيير سجلات DNS.">
-      <p class="q-text"><span class="q-num">6</span><span>ipconfig /flushdns بيعمل إيه؟</span></p>
+      <p class="q-text"><span class="q-num">6</span><span><bdi dir="ltr">ipconfig /flushdns</bdi>    بيعمل إيه؟</span></p>
       <div class="opts">
-        <button class="opt" type="button">بيمسح كاش DNS المحلي</button>
+        <button class="opt" type="button">بيمسح كاش <bdi dir="ltr">DNS</bdi>    المحلي</button>
         <button class="opt" type="button">بيغيّر عنوان الجهاز</button>
         <button class="opt" type="button">بيقفل الاتصال بالشبكة</button>
       </div>
@@ -400,7 +400,7 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
     <p class="score" id="score" role="status">جاوبت 0 من 6، وصح 0.</p>
     <button class="replay" type="button" id="reset">↻ جرّب من الأول</button>
   </div>
-  <div class="take"><span class="dot"></span><span>المصدر: فيديو محمود عبدالوهاب، «تعلم CMD وPowerShell من الصفر | أهم أوامر Windows لأي IT Support – المحاضرة 5» (7:10). الملخص من النص الكامل للفيديو.</span></div>
+  <div class="take"><span class="dot"></span><span>المصدر: فيديو محمود عبدالوهاب، «تعلم <bdi dir="ltr">CMD</bdi>، <bdi dir="ltr">PowerShell</bdi>    من الصفر | أهم أوامر <bdi dir="ltr">Windows</bdi>    لأي <bdi dir="ltr">IT Support –</bdi>    المحاضرة 5» (7:10). الملخص من النص الكامل للفيديو.</span></div>
   <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="../index.html">فهرس القناة</a>
 </section>
 </main>
@@ -506,6 +506,6 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 })();
 </script>
 <script>window.SERIES_ID='ch';</script>
-<script src="https://omar3337x.github.io/summaries/deck-extras.js?v=9" defer></script>
+<script src="https://omar3337x.github.io/summaries/deck-extras.js?v=10" defer></script>
 </body>
 </html>
